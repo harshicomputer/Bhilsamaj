@@ -38,6 +38,7 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
   <button data-page="matrimony">परिचय सम्मेलन</button>
   <button data-page="membership">सदस्य पंजीयन</button>
   <button data-page="support">सदस्य सहयोग योजना</button>
+  <button data-page="memories">सम्मेलन की यादें</button>
   <button data-page="admin">समिति लॉगिन</button>
  </nav>
 </header>
@@ -58,26 +59,7 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
  <h2 class="section-title">हमारी प्रमुख सेवाएँ</h2>
  <div class="cards">
   <article class="service"><div class="art">💐</div><div class="body"><span class="tag">भाग 1</span><h3>युवक-युवती परिचय सम्मेलन</h3><p>युवक एवं युवती का अलग पंजीयन, शैक्षणिक व पारिवारिक परिचय, फोटो और समिति द्वारा सत्यापन।</p><button class="btn secondary" onclick="showPage('matrimony')">विवरण देखें</button></div></article>
-  <article class="service"><div class="art">❤️</div><div class="body"><span class="tag">भाग 2</span><h3>सदस्य सहयोग राशि योजना</h3><p>पंजीकृत सदस्य की मृत्यु पर सूचना, पात्र सदस्यों से निर्धारित सहयोग और नामिनी के बैंक खाते में हस्तांतरण का रिकॉर्ड।</p><button class="btn secondary" onclick="showPage('support')">विवरण देखें</button></div></article>
- </div>
-
- <h2 class="section-title">हमारी सामाजिक यात्रा</h2>
- <p class="hint" style="font-size:14px;line-height:1.8">समिति द्वारा पूर्व में आयोजित युवक-युवती परिचय सम्मेलनों की उपलब्ध पुरानी सामग्री और तस्वीरें। ये आयोजन समिति के सामाजिक प्रयासों और निरंतरता का परिचय देते हैं।</p>
- <div class="history">
-  <article class="history-card">
-   <img src="sammelan_2018_poster.jpg" alt="द्वितीय युवक-युवती परिचय सम्मेलन 2018 का आमंत्रण पत्र">
-   <div class="copy"><span class="tag">द्वितीय सम्मेलन</span><h3>25 दिसम्बर 2018</h3><p>स्थान: मारुति गार्डन, बंसल कॉलेज के सामने, उमरिया, महू, जिला इंदौर (म.प्र.)। समय: प्रातः 9 बजे।</p></div>
-  </article>
-  <article class="history-card">
-   <img src="sammelan_2019_poster.jpg" alt="तृतीय युवक-युवती परिचय सम्मेलन 2019 का पोस्टर">
-   <div class="copy"><span class="tag">तृतीय सम्मेलन</span><h3>24 नवम्बर 2019</h3><p>स्थान: गीत पैलेस गार्डन, सुन्दरवन कॉलोनी, शिव मंदिर के पास, मांडव रोड, इंदौर नाका, धार (म.प्र.)। पोस्टर में पंजीयन की अंतिम तिथि 15 नवम्बर 2019 दी गई है।</p></div>
-  </article>
- </div>
- <h2 class="section-title">सम्मेलन की यादें</h2>
- <div class="gallery">
-  <img src="samuhik_sammelan_photo.jpg" alt="परिचय सम्मेलन में सम्मिलित युवक-युवतियों एवं समाजजनों का समूह चित्र">
-  <img src="sammelan_2018_invitation.jpg" alt="द्वितीय परिचय सम्मेलन का पुराना आमंत्रण पोस्टर">
-  <img src="sammelan_2019_poster.jpg" alt="तृतीय परिचय सम्मेलन का पोस्टर">
+  <article class="service"><div class="art">❤️</div><div class="body"><span class="tag">भाग 2</span><h3>सदस्य सहयोग राशि योजना</h3><p>पंजीकृत सदस्य की मृत्यु पर सूचना, पात्र सदस्यों से निर्धारित सहयोग और नामिनी के बैंक खाते में हस्तांतरण का रिकॉर्ड।</p><button class="btn secondary" onclick="showPage('s_poster.jpg" alt="तृतीय परिचय सम्मेलन का पोस्टर">
  </div>
  <div class="panel">
   <h3>समिति के पुराने पत्रक में उपलब्ध कार्यालय विवरण</h3>
@@ -130,6 +112,28 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
   <div class="panel"><h3>नामिनी एवं भुगतान</h3><p class="hint">नामिनी का सत्यापित बैंक विवरण, सदस्यवार सहयोग, भुगतान संदर्भ/UTR और अंतिम हस्तांतरण प्रमाण।</p></div>
   <div class="panel"><h3>सदस्यवार स्थिति</h3><p class="hint">किस सदस्य ने सहयोग किया, किसका भुगतान लंबित है और किस तारीख को भुगतान प्राप्त हुआ।</p></div>
   <div class="panel"><h3>अभियान रिपोर्ट</h3><p class="hint">कुल अपेक्षित सहयोग, प्राप्त सहयोग, शेष राशि और नामिनी को हस्तांतरित राशि का मिलान।</p></div>
+ </div>
+</section>
+
+<section id="memories" class="hidden">
+ <h2 class="section-title">सम्मेलन की यादें</h2>
+<h2 class="section-title">हमारी सामाजिक यात्रा</h2>
+ <p class="hint" style="font-size:14px;line-height:1.8">समिति द्वारा पूर्व में आयोजित युवक-युवती परिचय सम्मेलनों की उपलब्ध पुरानी सामग्री और तस्वीरें। ये आयोजन समिति के सामाजिक प्रयासों और निरंतरता का परिचय देते हैं।</p>
+ <div class="history">
+  <article class="history-card">
+   <img src="sammelan_2018_poster.jpg" alt="द्वितीय युवक-युवती परिचय सम्मेलन 2018 का आमंत्रण पत्र">
+   <div class="copy"><span class="tag">द्वितीय सम्मेलन</span><h3>25 दिसम्बर 2018</h3><p>स्थान: मारुति गार्डन, बंसल कॉलेज के सामने, उमरिया, महू, जिला इंदौर (म.प्र.)। समय: प्रातः 9 बजे।</p></div>
+  </article>
+  <article class="history-card">
+   <img src="sammelan_2019_poster.jpg" alt="तृतीय युवक-युवती परिचय सम्मेलन 2019 का पोस्टर">
+   <div class="copy"><span class="tag">तृतीय सम्मेलन</span><h3>24 नवम्बर 2019</h3><p>स्थान: गीत पैलेस गार्डन, सुन्दरवन कॉलोनी, शिव मंदिर के पास, मांडव रोड, इंदौर नाका, धार (म.प्र.)। पोस्टर में पंजीयन की अंतिम तिथि 15 नवम्बर 2019 दी गई है।</p></div>
+  </article>
+ </div>
+ 
+ <div class="gallery">
+  <img src="samuhik_sammelan_photo.jpg" alt="परिचय सम्मेलन में सम्मिलित युवक-युवतियों एवं समाजजनों का समूह चित्र">
+  <img src="sammelan_2018_invitation.jpg" alt="द्वितीय परिचय सम्मेलन का पुराना आमंत्रण पोस्टर">
+  <img src="sammelan_2019_poster.jpg" alt="तृतीय परिचय सम्मेलन का पोस्टर">
  </div>
 </section>
 
