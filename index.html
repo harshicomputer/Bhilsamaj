@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>भील समाज जन कल्याण समिति</title>
+<style>
+:root{--green:#174b38;--green2:#23664c;--gold:#d6a84f;--ink:#1f2937;--muted:#667085;--bg:#f5f7f5;--line:#e3e9e4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#123b2c,#23664c);color:#fff;padding:18px max(20px,calc((100% - 1120px)/2));}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:52px;height:52px;border:2px solid #d9bd7b;border-radius:50%;display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:clamp(19px,3vw,26px);margin:0}.brand p{margin:3px 0 0;color:#dce9df;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}nav button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}
+nav button{background:#ffffff18;color:white;border:1px solid #ffffff35}nav button.active{background:#fff;color:var(--green)}
+main{max-width:1120px;margin:24px auto;padding:0 18px 50px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,44px);display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center;box-shadow:0 8px 28px #173c2910}
+.eyebrow{color:var(--green2);font-weight:700;font-size:13px}.hero h2{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:10px 0}.hero p{color:var(--muted);line-height:1.8;margin:0 0 20px}.hero-art{background:#edf4ee;border-radius:18px;min-height:190px;display:grid;place-items:center;font-size:80px;color:var(--green)}
+.btn{background:var(--green);color:#fff}.btn.secondary{background:#edf4ee;color:var(--green);border:1px solid #d5e3d8}.btn.gold{background:#a87922;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.stat,.panel,.service{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--green);margin-top:5px}
+.section-title{margin:30px 0 13px;font-size:22px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.service{padding:0;overflow:hidden}.service .art{height:125px;background:linear-gradient(135deg,#e5eee7,#f6f0df);display:grid;place-items:center;font-size:48px}.service .body{padding:18px}.service h3{margin:0 0 7px}.service p{color:var(--muted);line-height:1.65;margin:0 0 14px;font-size:14px}
+.panel{margin-top:18px}.panel h3{margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d5ddd7;border-radius:9px;background:#fff;font:inherit}.field textarea{min-height:80px}.field.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);line-height:1.6}.notice{background:#fff8e8;border:1px solid #f1dfb7;padding:12px;border-radius:10px;color:#74551c;font-size:13px;line-height:1.6}
+.hidden{display:none!important}.tag{display:inline-block;background:#edf4ee;color:var(--green);border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{min-height:120px}.stats{grid-template-columns:1fr}.cards,.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.history{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.history-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.history-card img{width:100%;height:260px;object-fit:contain;background:#f0f2ef;display:block}
+.history-card .copy{padding:15px}.history-card h3{margin:0 0 7px}.history-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:700px){.history,.gallery{grid-template-columns:1fr}.history-card img{height:300px}.gallery img{height:auto;max-height:420px;object-fit:contain;background:#eef1ee}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="mark">🌿</div><div><h1>भील समाज जन कल्याण समिति</h1><p>समाज की एकता • सहयोग • उज्ज्वल भविष्य</p></div></div>
+ <nav>
+  <button class="active" data-page="home">मुख्य पृष्ठ</button>
+  <button data-page="matrimony">परिचय सम्मेलन</button>
+  <button data-page="membership">सदस्य पंजीयन</button>
+  <button data-page="support">सदस्य सहयोग योजना</button>
+  <button data-page="admin">समिति लॉगिन</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div><span class="eyebrow">समाज के लिए एक डिजिटल मंच</span><h2>एकता से पहचान,<br>सहयोग से सशक्त समाज</h2>
+   <p>भील समाज जन कल्याण समिति के लिए एक साझा ऑनलाइन मंच — युवक-युवती परिचय सम्मेलन और सदस्य सहयोग योजना, दोनों के लिए अलग-अलग सुविधाएँ।</p>
+   <button class="btn" onclick="showPage('membership')">सदस्य बनें</button>
+   <button class="btn secondary" onclick="showPage('matrimony')">परिचय सम्मेलन</button>
+  </div><div class="hero-art">🤝</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>पंजीकृत सदस्य</small><strong>—</strong><span class="hint">वास्तविक आँकड़े जुड़ने पर दिखेंगे</span></div>
+  <div class="stat"><small>परिचय पंजीयन</small><strong>—</strong><span class="hint">सम्मेलन मॉड्यूल</span></div>
+  <div class="stat"><small>सहयोग अभियान</small><strong>—</strong><span class="hint">मृत्यु सूचना के आधार पर</span></div>
+ </div>
+ <h2 class="section-title">हमारी प्रमुख सेवाएँ</h2>
+ <div class="cards">
+  <article class="service"><div class="art">💐</div><div class="body"><span class="tag">भाग 1</span><h3>युवक-युवती परिचय सम्मेलन</h3><p>युवक एवं युवती का अलग पंजीयन, शैक्षणिक व पारिवारिक परिचय, फोटो और समिति द्वारा सत्यापन।</p><button class="btn secondary" onclick="showPage('matrimony')">विवरण देखें</button></div></article>
+  <article class="service"><div class="art">❤️</div><div class="body"><span class="tag">भाग 2</span><h3>सदस्य सहयोग राशि योजना</h3><p>पंजीकृत सदस्य की मृत्यु पर सूचना, पात्र सदस्यों से निर्धारित सहयोग और नामिनी के बैंक खाते में हस्तांतरण का रिकॉर्ड।</p><button class="btn secondary" onclick="showPage('support')">विवरण देखें</button></div></article>
+ </div>
+
+ <h2 class="section-title">हमारी सामाजिक यात्रा</h2>
+ <p class="hint" style="font-size:14px;line-height:1.8">समिति द्वारा पूर्व में आयोजित युवक-युवती परिचय सम्मेलनों की उपलब्ध पुरानी सामग्री और तस्वीरें। ये आयोजन समिति के सामाजिक प्रयासों और निरंतरता का परिचय देते हैं।</p>
+ <div class="history">
+  <article class="history-card">
+   <img src="assets/sammelan_2018_poster.jpg" alt="द्वितीय युवक-युवती परिचय सम्मेलन 2018 का आमंत्रण पत्र">
+   <div class="copy"><span class="tag">द्वितीय सम्मेलन</span><h3>25 दिसम्बर 2018</h3><p>स्थान: मारुति गार्डन, बंसल कॉलेज के सामने, उमरिया, महू, जिला इंदौर (म.प्र.)। समय: प्रातः 9 बजे।</p></div>
+  </article>
+  <article class="history-card">
+   <img src="assets/sammelan_2019_poster.jpg" alt="तृतीय युवक-युवती परिचय सम्मेलन 2019 का पोस्टर">
+   <div class="copy"><span class="tag">तृतीय सम्मेलन</span><h3>24 नवम्बर 2019</h3><p>स्थान: गीत पैलेस गार्डन, सुन्दरवन कॉलोनी, शिव मंदिर के पास, मांडव रोड, इंदौर नाका, धार (म.प्र.)। पोस्टर में पंजीयन की अंतिम तिथि 15 नवम्बर 2019 दी गई है।</p></div>
+  </article>
+ </div>
+ <h2 class="section-title">सम्मेलन की यादें</h2>
+ <div class="gallery">
+  <img src="assets/samuhik_sammelan_photo.jpg" alt="परिचय सम्मेलन में सम्मिलित युवक-युवतियों एवं समाजजनों का समूह चित्र">
+  <img src="assets/sammelan_2018_invitation.jpg" alt="द्वितीय परिचय सम्मेलन का पुराना आमंत्रण पोस्टर">
+  <img src="assets/sammelan_2019_poster.jpg" alt="तृतीय परिचय सम्मेलन का पोस्टर">
+ </div>
+ <div class="panel">
+  <h3>समिति के पुराने पत्रक में उपलब्ध कार्यालय विवरण</h3>
+  <p class="hint">कार्यालय पता: जे-2, माजदा पार्क कॉलोनी, कोदरिया, महू, जिला इंदौर (म.प्र.) – 453441</p>
+  <p class="hint">ई-मेल: bhilsamajjmp@gmail.com</p>
+  <p class="hint">नोट: यह पता और ई-मेल पुराने सम्मेलन पत्रक से लिए गए हैं। वेबसाइट पर सार्वजनिक करने से पहले समिति द्वारा वर्तमान विवरण की पुष्टि की जानी चाहिए। पुराने पोस्टरों में छपे बैंक खाता/IFSC और मोबाइल नंबरों को सुरक्षा एवं अद्यतनता की पुष्टि के बिना सार्वजनिक वेबसाइट में शामिल नहीं किया गया है।</p>
+ </div>
+
+</section>
+
+<section id="matrimony" class="hidden">
+ <span class="tag">भाग 1</span><h2 class="section-title">युवक-युवती परिचय सम्मेलन पंजीयन</h2>
+ <div class="notice">यह प्रारंभिक डेमो फॉर्म है। जमा की गई जानकारी अभी सर्वर पर सुरक्षित नहीं होती। वास्तविक पंजीयन डेटाबेस और गोपनीयता व्यवस्था जुड़ने के बाद शुरू होगा।</div>
+ <form class="panel" onsubmit="demoSubmit(event,'परिचय पंजीयन')"><div class="grid">
+  <div class="field"><label>पंजीयन किसके लिए</label><select required><option value="">चुनें</option><option>युवक</option><option>युवती</option></select></div>
+  <div class="field"><label>पूरा नाम</label><input required placeholder="पूरा नाम"></div>
+  <div class="field"><label>जन्मतिथि</label><input type="date" required></div>
+  <div class="field"><label>मोबाइल नंबर</label><input type="tel" required placeholder="10 अंकों का मोबाइल"></div>
+  <div class="field"><label>शिक्षा</label><input placeholder="शैक्षणिक योग्यता"></div>
+  <div class="field"><label>व्यवसाय</label><input placeholder="व्यवसाय"></div>
+  <div class="field"><label>जिला</label><input placeholder="जिला"></div>
+  <div class="field"><label>तहसील / गाँव</label><input placeholder="तहसील / गाँव"></div>
+  <div class="field full"><label>परिवार का संक्षिप्त परिचय</label><textarea placeholder="परिवार एवं अन्य परिचय"></textarea></div>
+ </div><p class="hint">फोटो अपलोड, दस्तावेज, प्रोफाइल गोपनीयता और खोज सुविधा वास्तविक संस्करण में जोड़ी जाएगी।</p><button class="btn">डेमो जमा करें</button></form>
+</section>
+
+<section id="membership" class="hidden">
+ <span class="tag">निःशुल्क व्यक्तिगत सदस्यता</span><h2 class="section-title">समिति सदस्य पंजीयन</h2>
+ <div class="notice"><b>निर्धारित नियम:</b> न्यूनतम आयु 18 वर्ष पूर्ण • प्रत्येक व्यक्ति की अलग सदस्यता • पंजीयन शुल्क ₹0 • मृत्यु उपरांत सहयोग योजना के लिए अलग सहमति।</div>
+ <form class="panel" onsubmit="demoSubmit(event,'सदस्य पंजीयन')"><div class="grid">
+  <div class="field"><label>सदस्य का पूरा नाम</label><input required placeholder="पूरा नाम"></div>
+  <div class="field"><label>पिता / पति का नाम</label><input required placeholder="नाम"></div>
+  <div class="field"><label>जन्मतिथि</label><input id="dob" type="date" required onchange="checkAge()"></div>
+  <div class="field"><label>मोबाइल नंबर</label><input required type="tel" placeholder="10 अंकों का मोबाइल"></div>
+  <div class="field"><label>जिला</label><input required placeholder="जिला"></div>
+  <div class="field"><label>तहसील / गाँव</label><input required placeholder="तहसील / गाँव"></div>
+  <div class="field full"><label>पूरा पता</label><textarea required placeholder="घर / मोहल्ला / गाँव सहित पता"></textarea></div>
+  <div class="field"><label>नामिनी का नाम</label><input placeholder="नामिनी का पूरा नाम"></div>
+  <div class="field"><label>नामिनी से संबंध</label><input placeholder="संबंध"></div>
+  <div class="field"><label>नामिनी मोबाइल</label><input type="tel" placeholder="मोबाइल नंबर"></div>
+  <div class="field"><label>फोटो / दस्तावेज</label><input type="file" disabled><span class="hint">अपलोड सुविधा बैकएंड जुड़ने पर सक्रिय होगी।</span></div>
+  <div class="field full"><label><input type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि मेरी आयु 18 वर्ष या अधिक है और दी गई जानकारी सही है।</label></div>
+ </div><p id="ageMsg" class="hint"></p><button class="btn">डेमो पंजीयन</button></form>
+</section>
+
+<section id="support" class="hidden">
+ <span class="tag">भाग 2</span><h2 class="section-title">सदस्य सहयोग राशि योजना</h2>
+ <div class="notice">योजना में शामिल होने के लिए सदस्य से अलग सहमति ली जाएगी। प्रति मृत्यु सहयोग राशि, पात्रता, समय-सीमा और भुगतान के अंतिम नियम अभी तय नहीं हुए हैं; इसलिए कोई राशि या पात्रता स्वतः लागू नहीं की गई है।</div>
+ <div class="cards" style="margin-top:15px">
+  <div class="panel"><h3>मृत्यु सूचना</h3><p class="hint">मृतक सदस्य की पहचान, मृत्यु दिनांक, सूचना देने वाले व्यक्ति और आवश्यक प्रमाण का रिकॉर्ड।</p></div>
+  <div class="panel"><h3>नामिनी एवं भुगतान</h3><p class="hint">नामिनी का सत्यापित बैंक विवरण, सदस्यवार सहयोग, भुगतान संदर्भ/UTR और अंतिम हस्तांतरण प्रमाण।</p></div>
+  <div class="panel"><h3>सदस्यवार स्थिति</h3><p class="hint">किस सदस्य ने सहयोग किया, किसका भुगतान लंबित है और किस तारीख को भुगतान प्राप्त हुआ।</p></div>
+  <div class="panel"><h3>अभियान रिपोर्ट</h3><p class="hint">कुल अपेक्षित सहयोग, प्राप्त सहयोग, शेष राशि और नामिनी को हस्तांतरित राशि का मिलान।</p></div>
+ </div>
+</section>
+
+<section id="admin" class="hidden">
+ <h2 class="section-title">समिति Admin प्रवेश</h2>
+ <div class="notice">यह केवल डेमो स्क्रीन है। वास्तविक Admin Login, पासवर्ड सुरक्षा, भूमिका-आधारित अनुमति और ऑडिट लॉग अभी कॉन्फ़िगर नहीं हैं।</div>
+ <div class="panel" style="max-width:480px"><form onsubmit="event.preventDefault();alert('यह डेमो है। वास्तविक लॉगिन अभी सक्रिय नहीं है।')">
+  <div class="field"><label>Admin User ID</label><input required placeholder="यूजर आईडी"></div><div class="field" style="margin-top:12px"><label>पासवर्ड</label><input type="password" required placeholder="पासवर्ड"></div><button class="btn" style="margin-top:15px">लॉगिन</button>
+ </form></div>
+ <h3 class="section-title">Admin में प्रस्तावित मॉड्यूल</h3>
+ <div class="cards"><div class="panel">सदस्य सत्यापन एवं सदस्य आईडी</div><div class="panel">परिचय प्रोफाइल सत्यापन</div><div class="panel">मृत्यु सूचना एवं अभियान</div><div class="panel">सहयोग, भुगतान एवं रिपोर्ट</div></div>
+</section>
+</main>
+<footer>© भील समाज जन कल्याण समिति • वेबसाइट प्रोटोटाइप v2</footer>
+<script>
+function showPage(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function demoSubmit(e,name){e.preventDefault();alert(name+' फॉर्म का डेमो देखा गया। अभी डेटा सेव नहीं हुआ है; सर्वर/डेटाबेस जुड़ने के बाद ही वास्तविक आवेदन स्वीकार होंगे।')}
+function checkAge(){const v=document.getElementById('dob').value;if(!v)return;const d=new Date(v),now=new Date();let age=now.getFullYear()-d.getFullYear();const m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))age--;document.getElementById('ageMsg').textContent=age>=18?'आयु पात्रता: 18 वर्ष पूर्ण — प्रारंभिक जाँच पास।':'आयु पात्रता: सदस्यता के लिए 18 वर्ष पूर्ण होना आवश्यक है।'}
+</script></body></html>
