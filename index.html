@@ -29,6 +29,8 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:700px){.history,.gallery{grid-template-columns:1fr}.history-card img{height:300px}.gallery img{height:auto;max-height:420px;object-fit:contain;background:#eef1ee}}
+
+#photoViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;padding:24px}#photoViewer.open{display:flex}#photoViewer img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 35px #0008}#photoViewer .close{position:absolute;top:16px;right:22px;border:0;border-radius:50%;width:44px;height:44px;background:#fff;color:#111;font-size:28px;cursor:pointer}#photoViewer .caption{position:absolute;bottom:12px;left:5%;right:5%;text-align:center;color:#fff;font-size:14px}#memories img{cursor:zoom-in}
 </style></head>
 <body>
 <header>
@@ -153,4 +155,10 @@ function showPage(id){document.querySelectorAll('main section').forEach(s=>s.cla
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function demoSubmit(e,name){e.preventDefault();alert(name+' फॉर्म का डेमो देखा गया। अभी डेटा सेव नहीं हुआ है; सर्वर/डेटाबेस जुड़ने के बाद ही वास्तविक आवेदन स्वीकार होंगे।')}
 function checkAge(){const v=document.getElementById('dob').value;if(!v)return;const d=new Date(v),now=new Date();let age=now.getFullYear()-d.getFullYear();const m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))age--;document.getElementById('ageMsg').textContent=age>=18?'आयु पात्रता: 18 वर्ष पूर्ण — प्रारंभिक जाँच पास।':'आयु पात्रता: सदस्यता के लिए 18 वर्ष पूर्ण होना आवश्यक है।'}
-</script></body></html>
+
+function openPhoto(img){const viewer=document.getElementById('photoViewer'),large=document.getElementById('photoViewerImage');large.src=img.src;large.alt=img.alt||'सम्मेलन की फोटो';document.getElementById('photoViewerCaption').textContent=img.alt||'';viewer.classList.add('open');document.body.style.overflow='hidden'}
+function closePhoto(){document.getElementById('photoViewer').classList.remove('open');document.getElementById('photoViewerImage').src='';document.body.style.overflow=''}
+document.querySelectorAll('#memories img').forEach(img=>{img.addEventListener('click',()=>openPhoto(img));img.title='पूरी फोटो देखने के लिए क्लिक करें'});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+</script>
+<div id="photoViewer" role="dialog" aria-modal="true" aria-label="फोटो का बड़ा दृश्य" onclick="if(event.target===this)closePhoto()"><button class="close" type="button" aria-label="बंद करें" onclick="closePhoto()">×</button><img id="photoViewerImage" alt=""><div class="caption" id="photoViewerCaption"></div></div>
+</body></html>
