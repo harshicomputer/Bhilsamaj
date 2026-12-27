@@ -278,7 +278,7 @@ function renderAdminApplications(){
 }
 async function showAdminApplication(id){
  const x=committeeApplications.find(a=>a.id===id);if(!x)return;const box=document.getElementById('adminApplicationDetail');box.classList.remove('hidden');
- const fields=[['आवेदक का प्रकार',x.applicant_type],['पूरा नाम',x.full_name],['जन्मतिथि',x.date_of_birth],['रंग / वर्ण',x.complexion],['पिता का नाम',x.father_name],['पिता का व्यवसाय',x.father_occupation],['माता का नाम',x.mother_name],['माता का व्यवसाय',x.mother_occupation],['स्वयं का गोत्र',x.own_gotra],['माता का गोत्र',x.mother_gotra],['दादी का गोत्र',x.grandmother_gotra],['शिक्षा',x.education],['व्यवसाय',x.occupation],['मोबाइल',x.mobile],['वैकल्पिक मोबाइल',x.alternate_mobile],['पता',x.full_address],['आवेदन दिनांक',new Date(x.created_at).toLocaleString('en-IN')]];
+ const fields=[['आवेदक का प्रकार',x.applicant_type],['पूरा नाम',x.full_name],['जन्मतिथि',x.date_of_birth],['रंग / वर्ण',x.complexion],['पिता का नाम',x.father_name],['पिता का व्यवसाय',x.father_occupation],['माता का नाम',x.mother_name],['माता का व्यवसाय',x.mother_occupation],['स्वयं का गोत्र',x.own_gotra],['माता का गोत्र',x.mother_gotra],['दादी का गोत्र',x.grandmother_gotra],['शिक्षा',x.education],['व्यवसाय',x.occupation],['मोबाइल',x.mobile],['वैकल्पिक मोबाइल',x.alternate_mobile],['पता',x.full_address],['आवेदन दिनांक',new Date(x.created_at).toLocaleString('en-IN')],['पिछली समिति टिप्पणी',x.review_note]];
  box.innerHTML='<h3>आवेदन का पूरा विवरण</h3><div class="grid">'+fields.map(a=>'<div class="field"><label>'+a[0]+'</label><div>'+safeAdminText(a[1])+'</div></div>').join('')+'</div><div id="adminPhotoBox" style="margin-top:14px"></div><div class="field" style="margin-top:16px"><label>सत्यापन स्थिति</label><select id="adminReviewStatus"><option>प्राप्त</option><option>जाँचाधीन</option><option>स्वीकृत</option><option>अस्वीकृत</option></select></div><div class="field" style="margin-top:12px"><label>समिति की टिप्पणी (वैकल्पिक)</label><textarea id="adminReviewNote" placeholder="जाँच / सत्यापन टिप्पणी"></textarea></div><button class="btn" style="margin-top:14px" onclick="saveAdminReview(\''+x.id+'\')">स्थिति सेव करें</button><p id="adminReviewMessage" class="hint"></p>';
  document.getElementById('adminReviewStatus').value=x.status;
  const photoBox=document.getElementById('adminPhotoBox');
@@ -290,9 +290,9 @@ async function showAdminApplication(id){
 }
 async function saveAdminReview(id){
  const status=document.getElementById('adminReviewStatus').value,msg=document.getElementById('adminReviewMessage');
- const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/conference_registrations?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...adminHeaders(),'Prefer':'return=minimal'},body:JSON.stringify({status})});
+ const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/conference_registrations?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...adminHeaders(),'Prefer':'return=minimal'},body:JSON.stringify({status,review_note:document.getElementById('adminReviewNote').value.trim()||null})});
  if(!r.ok){const e=await r.json().catch(()=>({}));msg.textContent=e.message||'स्थिति सेव नहीं हुई।';return;}
- const item=committeeApplications.find(x=>x.id===id);if(item)item.status=status;msg.textContent='सत्यापन स्थिति सेव हो गई।';renderAdminApplications();
+ const item=committeeApplications.find(x=>x.id===id);if(item){item.status=status;item.review_note=document.getElementById('adminReviewNote').value.trim()||null;}msg.textContent='सत्यापन स्थिति और टिप्पणी सेव हो गई।';renderAdminApplications();
  document.getElementById('adminTotalCount').textContent=committeeApplications.length;
  document.getElementById('adminPendingCount').textContent=committeeApplications.filter(x=>['प्राप्त','जाँचाधीन'].includes(x.status)).length;
  document.getElementById('adminApprovedCount').textContent=committeeApplications.filter(x=>x.status==='स्वीकृत').length;
