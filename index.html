@@ -207,10 +207,9 @@ async function submitConferenceRegistration(event){
    education:data.get('education')||null,occupation:data.get('occupation')||null,mobile:data.get('mobile'),
    alternate_mobile:data.get('alternate_mobile')||null,full_address:data.get('full_address'),photo_path:photoPath,consent:true
   };
-  const response=await fetch(SUPABASE_URL+'/rest/v1/conference_registrations',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});
+  const response=await fetch(SUPABASE_URL+'/rest/v1/conference_registrations',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
   if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.message||err.details||'पंजीयन सेव नहीं हो सका।');}
-  const rows=await response.json();const id=rows&&rows[0]?rows[0].id:null;
-  status.textContent='आपका पंजीयन सफलतापूर्वक जमा हो गया है। पंजीयन संदर्भ क्रमांक: '+(id?id.slice(0,8).toUpperCase():'जमा');
+  status.textContent='आपका पंजीयन सफलतापूर्वक जमा हो गया है। समिति द्वारा जाँच के बाद पंजीयन क्रमांक जारी किया जाएगा।';
   status.style.color='#17613f';form.reset();button.textContent='पंजीयन जमा हो गया';
  }catch(error){
   status.textContent='पंजीयन जमा नहीं हो सका: '+(error.message||'कृपया पुनः प्रयास करें।');
