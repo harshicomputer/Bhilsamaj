@@ -31,6 +31,78 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 @media(max-width:700px){.history,.gallery{grid-template-columns:1fr}.history-card img{height:300px}.gallery img{height:auto;max-height:420px;object-fit:contain;background:#eef1ee}}
 
 #photoViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;padding:24px}#photoViewer.open{display:flex}#photoViewer img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 35px #0008}#photoViewer .close{position:absolute;top:16px;right:22px;border:0;border-radius:50%;width:44px;height:44px;background:#fff;color:#111;font-size:28px;cursor:pointer}#photoViewer .caption{position:absolute;bottom:12px;left:5%;right:5%;text-align:center;color:#fff;font-size:14px}#memories img{cursor:zoom-in}
+
+
+/* Home page refresh: the navigation and all existing feature sections stay intact. */
+:root{--green:#153d2e;--green2:#286448;--gold:#d8b45d;--ink:#24332a;--muted:#69776d;--bg:#f5f6f1;--line:#dfe7df}
+body{background:radial-gradient(ellipse at 50% 0,#eef4eb 0,transparent 42%),var(--bg)}
+header{background:radial-gradient(circle at 92% -20%,#ffffff18,transparent 30%),linear-gradient(118deg,#103928,#1e5c40 72%,#246648);border-bottom:1px solid #d9bd7b;box-shadow:0 10px 26px #173c2918}
+.brand .mark{background:#ffffff12;box-shadow:0 4px 15px #061c1240}
+nav button{border-radius:999px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+nav button:hover{background:#ffffff27;border-color:#ffffff70;transform:translateY(-1px)}
+main{max-width:1200px}
+#home{display:grid;gap:42px}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center;min-height:420px;padding:clamp(28px,5vw,58px);border:1px solid #244d3a;border-radius:30px;background:linear-gradient(125deg,#123b2c 0%,#174c36 58%,#236346 100%);box-shadow:0 22px 48px #123b2c24}
+.home-hero:before{content:"";position:absolute;z-index:-1;width:500px;height:500px;right:-180px;top:-285px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 38px #ffffff08,0 0 0 76px #ffffff05}
+.home-hero:after{content:"";position:absolute;z-index:-1;width:250px;height:250px;left:-150px;bottom:-170px;border:1px solid #dfc36b40;border-radius:50%;box-shadow:0 0 0 30px #dfc36b0c}
+.home-hero-copy{position:relative;z-index:1;max-width:640px}
+.home-eyebrow,.home-kicker{display:inline-flex;align-items:center;gap:9px;color:#dfc779;font-size:12px;font-weight:750;letter-spacing:.04em}
+.home-eyebrow i{width:8px;height:8px;border-radius:50%;background:#e3c46f;box-shadow:0 0 0 5px #e3c46f20}
+.home-hero h2{margin:18px 0 14px;color:#fff;font-size:clamp(34px,4.7vw,56px);line-height:1.2;letter-spacing:-.025em}
+.home-hero h2 span{color:#efd68f}
+.home-hero p{max-width:580px;margin:0;color:#d7e3d9;font-size:clamp(15px,1.5vw,17px);line-height:1.85}
+.home-hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.home-action{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;padding:12px 18px;border-radius:12px;font:inherit;font-weight:750;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.home-action:hover{transform:translateY(-2px)}
+.home-action-primary{border:1px solid #edd58e;background:linear-gradient(135deg,#ecd38b,#d5b254);color:#173c2b;box-shadow:0 8px 20px #061c1235}
+.home-action-secondary{border:1px solid #ffffff50;background:#ffffff0d;color:#fff}
+.home-action-secondary:hover{background:#ffffff19}
+.home-hero-note{display:flex;align-items:center;gap:9px;margin-top:22px;color:#d7e3d9;font-size:12px}
+.home-check{display:grid;place-items:center;width:19px;height:19px;border:1px solid #c7ddbe;border-radius:50%;color:#e5d08e;font-weight:800}
+.home-note-divider{width:4px;height:4px;margin:0 5px;border-radius:50%;background:#d8b45d}
+.home-visual{position:relative;display:grid;place-items:center;min-height:305px}
+.home-ring{position:absolute;border:1px solid #e8d39235;border-radius:50%}
+.home-ring-one{width:300px;height:300px}
+.home-ring-two{width:355px;height:355px;border-color:#ffffff16}
+.home-visual-card{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;width:min(100%,330px);min-height:276px;padding:27px;border:1px solid #f2e6c9;border-radius:26px;background:linear-gradient(145deg,#f8f5e9,#e7efe4);box-shadow:0 20px 48px #071e1455;transform:rotate(2deg)}
+.home-visual-mark{display:grid;place-items:center;width:52px;height:52px;margin-bottom:17px;border:1px solid #d9c782;border-radius:17px;background:#fff9e8;font-size:28px}
+.home-visual-kicker{color:#65816c;font-size:11px;font-weight:750;letter-spacing:.045em}
+.home-visual-card strong{display:block;margin-top:10px;color:#183e2d;font-size:clamp(23px,2.5vw,30px);line-height:1.4}
+.home-visual-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.home-visual-pills span{padding:6px 10px;border:1px solid #d7e2d5;border-radius:99px;background:#fff9;color:#47644e;font-size:11px;font-weight:700}
+.home-float{position:absolute;z-index:2;padding:9px 14px;border:1px solid #ffffff28;border-radius:99px;background:#fff;color:#305a3e;font-size:12px;font-weight:800;box-shadow:0 8px 22px #071e1430}
+.home-float-top{top:18px;right:2%}
+.home-float-bottom{bottom:12px;left:1%;background:#dfc779;color:#173c2b}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:-23px}
+.home-section-head .home-kicker,.home-bottom-card .home-kicker{color:#537c5b}
+.home-section-head h2{margin:8px 0 0;color:#183b2c;font-size:clamp(24px,3vw,34px)}
+.home-section-head>p{max-width:350px;margin:0 0 3px;color:var(--muted);line-height:1.7}
+.home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-service-card{position:relative;display:flex;flex-direction:column;min-height:335px;padding:23px;border:1px solid #e2e8df;border-radius:21px;background:#fff;box-shadow:0 8px 24px #183b2c09;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.home-service-card:hover{transform:translateY(-4px);border-color:#cadac9;box-shadow:0 16px 34px #183b2c14}
+.home-card-top{display:flex;align-items:center;justify-content:space-between;color:#728175;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.home-card-dot{width:8px;height:8px;border-radius:50%;background:#d7b45d;box-shadow:0 0 0 5px #d7b45d20}
+.home-card-icon{display:grid;place-items:center;width:54px;height:54px;margin:22px 0 15px;border:1px solid #e0e9df;border-radius:17px;background:#f0f5ef;font-size:26px}
+.home-service-membership .home-card-icon{background:#fbf3de;border-color:#eee2c1}
+.home-service-support .home-card-icon{background:#edf4f2;border-color:#d9e5df}
+.home-service-card h3{margin:0 0 9px;color:#183b2c;font-size:19px;line-height:1.45}
+.home-service-card>p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.home-card-points{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 18px;padding:0;list-style:none}
+.home-card-points li{padding:6px 9px;border:1px solid #e4eae1;border-radius:99px;background:#f7f9f5;color:#526b56;font-size:10px;font-weight:700}
+.home-card-link{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:max-content;max-width:100%;margin-top:auto;padding:0;border:0;background:transparent;color:#24573b;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.home-card-link span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #d7e2d5;border-radius:50%;transition:transform .18s ease,background .18s ease}
+.home-card-link:hover span{transform:translateX(3px);background:#edf4ed}
+.home-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.home-bottom-card{display:flex;align-items:flex-start;gap:17px;min-height:180px;padding:25px;border:1px solid #e0e7de;border-radius:22px;background:#fff;box-shadow:0 8px 24px #183b2c08}
+.home-memories-card{background:linear-gradient(120deg,#f7f1df,#fbfaf5)}
+.home-bottom-icon{flex:0 0 48px;display:grid;place-items:center;width:48px;height:48px;border:1px solid #e0e6d8;border-radius:15px;background:#fff;color:#2d6040;font-size:23px}
+.home-bottom-card h3{margin:7px 0 7px;color:#183b2c;font-size:20px}
+.home-bottom-card p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.7}
+.home-contact-card a{color:#24573b;font-size:13px;font-weight:750;text-decoration-thickness:1px;text-underline-offset:3px}
+footer{background:#f8f9f5}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr 0.8fr;gap:12px;padding:34px}.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-service-card:last-child{grid-column:1/-1}}
+@media(max-width:700px){main{padding-left:15px;padding-right:15px}#home{gap:29px}.home-hero{grid-template-columns:1fr;padding:26px 22px;border-radius:23px}.home-hero h2{font-size:clamp(32px,9vw,44px)}.home-visual{min-height:285px;margin:8px 0 3px}.home-ring-one{width:255px;height:255px}.home-ring-two{width:295px;height:295px}.home-visual-card{width:min(100%,310px);min-height:250px;padding:23px}.home-float-top{top:4px;right:0}.home-float-bottom{bottom:0;left:0}.home-section-head{display:block;margin-bottom:-17px}.home-section-head>p{margin-top:8px}.home-service-grid,.home-bottom-grid{grid-template-columns:1fr}.home-service-card:last-child{grid-column:auto}.home-service-card{min-height:0;padding:21px}.home-bottom-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){.home-action,.home-service-card,.home-card-link span,nav button{transition:none}}
 </style></head>
 <body>
 <header>
@@ -46,29 +118,77 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 </header>
 <main>
 <section id="home">
- <div class="hero">
-  <div><span class="eyebrow">समाज के लिए एक डिजिटल मंच</span><h2>एकता से पहचान,<br>सहयोग से सशक्त समाज</h2>
-   <p>भील समाज जन कल्याण समिति के लिए एक साझा ऑनलाइन मंच — युवक-युवती परिचय सम्मेलन और सदस्य सहयोग योजना, दोनों के लिए अलग-अलग सुविधाएँ।</p>
-   <button class="btn" onclick="showPage('membership')">सदस्य बनें</button>
-   <button class="btn secondary" onclick="showPage('matrimony')">परिचय सम्मेलन</button>
-  </div><div class="hero-art">🤝</div>
- </div>
- <div class="stats">
-  <div class="stat"><small>पंजीकृत सदस्य</small><strong>—</strong><span class="hint">वास्तविक आँकड़े जुड़ने पर दिखेंगे</span></div>
-  <div class="stat"><small>परिचय पंजीयन</small><strong>—</strong><span class="hint">सम्मेलन मॉड्यूल</span></div>
-  <div class="stat"><small>सहयोग अभियान</small><strong>—</strong><span class="hint">मृत्यु सूचना के आधार पर</span></div>
- </div>
- <h2 class="section-title">हमारी प्रमुख सेवाएँ</h2>
- <div class="cards">
-  <article class="service"><div class="art">💐</div><div class="body"><span class="tag">भाग 1</span><h3>युवक-युवती परिचय सम्मेलन</h3><p>युवक एवं युवती का अलग पंजीयन, शैक्षणिक व पारिवारिक परिचय, फोटो और समिति द्वारा सत्यापन।</p><button class="btn secondary" onclick="showPage('matrimony')">विवरण देखें</button></div></article>
-  <article class="service"><div class="art">❤️</div><div class="body"><span class="tag">भाग 2</span><h3>सदस्य सहयोग राशि योजना</h3><p>पंजीकृत सदस्य की मृत्यु पर सूचना, पात्र सदस्यों से निर्धारित सहयोग और नामिनी के बैंक खाते में हस्तांतरण का रिकॉर्ड।</p><button class="btn secondary" onclick="showPage('s_poster.jpg" alt="तृतीय परिचय सम्मेलन का पोस्टर">
- </div>
- <div class="panel">
-  <h3>समिति के पुराने पत्रक में उपलब्ध कार्यालय विवरण</h3>
-  <p class="hint">कार्यालय पता: जे-2, माजदा पार्क कॉलोनी, कोदरिया, महू, जिला इंदौर (म.प्र.) – 453441</p>
-  <p class="hint">ई-मेल: bhilsamajjmp@gmail.com</p>
+ <div class="home-hero">
+  <div class="home-hero-copy">
+   <span class="home-eyebrow"><i></i> समाज के लिए एक डिजिटल मंच</span>
+   <h2>एकता से पहचान,<br><span>सहयोग से सशक्त समाज</span></h2>
+   <p>युवक-युवती परिचय सम्मेलन, समिति सदस्यता और सदस्य सहयोग योजना — भील समाज की प्रमुख सेवाएँ एक ही स्थान पर।</p>
+   <div class="home-hero-actions">
+    <button class="home-action home-action-primary" type="button" onclick="showPage('matrimony')">परिचय सम्मेलन <span aria-hidden="true">↗</span></button>
+    <button class="home-action home-action-secondary" type="button" onclick="showPage('membership')">सदस्य बनें <span aria-hidden="true">→</span></button>
+   </div>
+   <div class="home-hero-note"><span class="home-check">✓</span> सरल पंजीयन <span class="home-note-divider"></span> समिति द्वारा सत्यापन</div>
+  </div>
+  <div class="home-visual" aria-hidden="true">
+   <div class="home-ring home-ring-one"></div><div class="home-ring home-ring-two"></div>
+   <div class="home-visual-card">
+    <div class="home-visual-mark">🌿</div>
+    <span class="home-visual-kicker">भील समाज जन कल्याण समिति</span>
+    <strong>रिश्तों में अपनापन,<br>समाज में सहयोग</strong>
+    <div class="home-visual-pills"><span>परिचय</span><span>सदस्यता</span><span>सहयोग</span></div>
+   </div>
+   <span class="home-float home-float-top">एकता</span>
+   <span class="home-float home-float-bottom">प्रगति</span>
+  </div>
  </div>
 
+ <div class="home-section-head">
+  <div><span class="home-kicker">समिति की सुविधाएँ</span><h2>आपके लिए हमारे विकल्प</h2></div>
+  <p>जिस सेवा की ज़रूरत हो, वहीं से आगे बढ़ें।</p>
+ </div>
+ <div class="home-service-grid">
+  <article class="home-service-card home-service-conference">
+   <div class="home-card-top"><span>01 / परिचय</span><span class="home-card-dot"></span></div>
+   <div class="home-card-icon">💐</div>
+   <h3>युवक-युवती परिचय सम्मेलन</h3>
+   <p>युवक एवं युवती का अलग पंजीयन, पारिवारिक व शैक्षणिक परिचय और समिति द्वारा आवेदन की जाँच।</p>
+   <ul class="home-card-points"><li>अलग पंजीयन</li><li>समिति सत्यापन</li></ul>
+   <button class="home-card-link" type="button" onclick="showPage('matrimony')">विवरण देखें <span aria-hidden="true">→</span></button>
+  </article>
+  <article class="home-service-card home-service-membership">
+   <div class="home-card-top"><span>02 / सदस्यता</span><span class="home-card-dot"></span></div>
+   <div class="home-card-icon">👥</div>
+   <h3>समिति सदस्य पंजीयन</h3>
+   <p>समिति से जुड़ने और व्यक्तिगत सदस्यता से संबंधित जानकारी देखने के लिए आगे बढ़ें।</p>
+   <ul class="home-card-points"><li>व्यक्तिगत सदस्यता</li><li>निःशुल्क पंजीयन</li></ul>
+   <button class="home-card-link" type="button" onclick="showPage('membership')">सदस्यता विकल्प देखें <span aria-hidden="true">→</span></button>
+  </article>
+  <article class="home-service-card home-service-support">
+   <div class="home-card-top"><span>03 / सहयोग</span><span class="home-card-dot"></span></div>
+   <div class="home-card-icon">🤝</div>
+   <h3>सदस्य सहयोग राशि योजना</h3>
+   <p>पंजीकृत सदस्यों के लिए सूचना, नामिनी और समिति की प्रक्रिया से जुड़ी सहयोग योजना।</p>
+   <ul class="home-card-points"><li>मृत्यु सूचना</li><li>सहायता रिकॉर्ड</li></ul>
+   <button class="home-card-link" type="button" onclick="showPage('support')">योजना देखें <span aria-hidden="true">→</span></button>
+  </article>
+ </div>
+
+ <div class="home-bottom-grid">
+  <article class="home-bottom-card home-memories-card">
+   <div class="home-bottom-icon">📸</div>
+   <div><span class="home-kicker">समाज की यात्रा</span><h3>सम्मेलन की यादें</h3>
+    <p>पिछले आयोजनों के आमंत्रण, पोस्टर और तस्वीरें देखें।</p>
+    <button class="home-card-link" type="button" onclick="showPage('memories')">पुरानी झलकियाँ देखें <span aria-hidden="true">→</span></button>
+   </div>
+  </article>
+  <article class="home-bottom-card home-contact-card">
+   <div class="home-bottom-icon">⌖</div>
+   <div><span class="home-kicker">समिति से संपर्क</span><h3>कार्यालय विवरण</h3>
+    <p>जे-2, माजदा पार्क कॉलोनी, कोदरिया, महू, जिला इंदौर (म.प्र.) – 453441</p>
+    <a href="mailto:bhilsamajjmp@gmail.com">bhilsamajjmp@gmail.com</a>
+   </div>
+  </article>
+ </div>
 </section>
 
 <section id="matrimony" class="hidden">
