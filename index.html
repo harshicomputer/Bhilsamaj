@@ -73,18 +73,37 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 
 <section id="matrimony" class="hidden">
  <span class="tag">भाग 1</span><h2 class="section-title">युवक-युवती परिचय सम्मेलन पंजीयन</h2>
- <div class="notice">यह प्रारंभिक डेमो फॉर्म है। जमा की गई जानकारी अभी सर्वर पर सुरक्षित नहीं होती। वास्तविक पंजीयन डेटाबेस और गोपनीयता व्यवस्था जुड़ने के बाद शुरू होगा।</div>
- <form class="panel" onsubmit="demoSubmit(event,'परिचय पंजीयन')"><div class="grid">
-  <div class="field"><label>पंजीयन किसके लिए</label><select required><option value="">चुनें</option><option>युवक</option><option>युवती</option></select></div>
-  <div class="field"><label>पूरा नाम</label><input required placeholder="पूरा नाम"></div>
-  <div class="field"><label>जन्मतिथि</label><input type="date" required></div>
-  <div class="field"><label>मोबाइल नंबर</label><input type="tel" required placeholder="10 अंकों का मोबाइल"></div>
-  <div class="field"><label>शिक्षा</label><input placeholder="शैक्षणिक योग्यता"></div>
-  <div class="field"><label>व्यवसाय</label><input placeholder="व्यवसाय"></div>
-  <div class="field"><label>जिला</label><input placeholder="जिला"></div>
-  <div class="field"><label>तहसील / गाँव</label><input placeholder="तहसील / गाँव"></div>
-  <div class="field full"><label>परिवार का संक्षिप्त परिचय</label><textarea placeholder="परिवार एवं अन्य परिचय"></textarea></div>
- </div><p class="hint">फोटो अपलोड, दस्तावेज, प्रोफाइल गोपनीयता और खोज सुविधा वास्तविक संस्करण में जोड़ी जाएगी।</p><button class="btn">डेमो जमा करें</button></form>
+ <div class="notice">कृपया परिचय पत्रक के अनुसार जानकारी भरें। यह अभी प्रारंभिक ऑनलाइन फॉर्म है; सर्वर/डेटाबेस जुड़ने तक जानकारी स्थायी रूप से जमा नहीं होगी। व्यक्तिगत जानकारी सार्वजनिक करने से पहले आवेदक की सहमति और समिति का सत्यापन आवश्यक होगा।</div>
+ <form class="panel" onsubmit="demoSubmit(event,'परिचय पंजीयन')">
+  <h3>व्यक्तिगत जानकारी</h3><div class="grid">
+   <div class="field"><label>पंजीयन किसके लिए</label><select required><option value="">चुनें</option><option>युवक</option><option>युवती</option></select></div>
+   <div class="field"><label>पूरा नाम</label><input required placeholder="पूरा नाम"></div>
+   <div class="field"><label>जन्मतिथि</label><input type="date" required></div>
+   <div class="field"><label>रंग / वर्ण</label><input placeholder="जैसे — गोरा, गेहुँआ, साँवला"></div>
+   <div class="field"><label>फोटो</label><input type="file" accept="image/*"><span class="hint">पासपोर्ट आकार की स्पष्ट फोटो चुनें।</span></div>
+  </div>
+  <h3 style="margin-top:24px">परिवार का विवरण</h3><div class="grid">
+   <div class="field"><label>पिता का नाम</label><input required placeholder="पिता का पूरा नाम"></div>
+   <div class="field"><label>पिता का व्यवसाय</label><input placeholder="व्यवसाय / नौकरी"></div>
+   <div class="field"><label>माता का नाम</label><input required placeholder="माता का पूरा नाम"></div>
+   <div class="field"><label>माता का व्यवसाय</label><input placeholder="गृहणी / व्यवसाय / नौकरी"></div>
+  </div>
+  <h3 style="margin-top:24px">गोत्र एवं शिक्षा</h3><div class="grid">
+   <div class="field"><label>स्वयं का गोत्र</label><input required placeholder="अपना गोत्र"></div>
+   <div class="field"><label>माता का गोत्र</label><input placeholder="माता का गोत्र"></div>
+   <div class="field"><label>दादी का गोत्र</label><input placeholder="दादी का गोत्र"></div>
+   <div class="field"><label>शैक्षणिक योग्यता</label><input placeholder="जैसे — बी.कॉम., पीजीडीसीए"></div>
+   <div class="field"><label>वर्तमान व्यवसाय</label><input placeholder="नौकरी / व्यवसाय / अध्ययन"></div>
+  </div>
+  <h3 style="margin-top:24px">संपर्क एवं पता</h3><div class="grid">
+   <div class="field"><label>मोबाइल नंबर</label><input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field"><label>वैकल्पिक मोबाइल नंबर</label><input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field full"><label>पूरा पता</label><textarea required placeholder="मकान / कॉलोनी / गाँव, तहसील, जिला, राज्य"></textarea></div>
+  </div>
+  <div class="field" style="margin-top:18px"><label><input type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है तथा समिति इसे परिचय सम्मेलन के पंजीयन हेतु उपयोग कर सकती है।</label></div>
+  <p class="hint">ध्यान दें: फोटो और जानकारी अभी केवल फॉर्म में चुनी/भरी जा सकती है; स्थायी अपलोड एवं सुरक्षित रिकॉर्ड हेतु डेटाबेस व्यवस्था जोड़ना बाकी है।</p>
+  <button class="btn">डेमो पंजीयन</button>
+ </form>
 </section>
 
 <section id="membership" class="hidden">
