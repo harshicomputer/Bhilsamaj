@@ -73,41 +73,42 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 
 <section id="matrimony" class="hidden">
  <span class="tag">भाग 1</span><h2 class="section-title">युवक-युवती परिचय सम्मेलन पंजीयन</h2>
- <div class="notice">कृपया परिचय पत्रक के अनुसार जानकारी भरें। यह अभी प्रारंभिक ऑनलाइन फॉर्म है; सर्वर/डेटाबेस जुड़ने तक जानकारी स्थायी रूप से जमा नहीं होगी। व्यक्तिगत जानकारी सार्वजनिक करने से पहले आवेदक की सहमति और समिति का सत्यापन आवश्यक होगा।</div>
- <form class="panel" onsubmit="demoSubmit(event,'परिचय पंजीयन')">
+ <div class="notice">ऑनलाइन पंजीयन शुरू है। आपकी जानकारी समिति के सुरक्षित पंजीयन रिकॉर्ड में जमा होगी। आवेदन जमा करने के बाद स्क्रीन पर पंजीयन क्रमांक दिखेगा।</div>
+ <form id="conferenceRegistrationForm" class="panel" onsubmit="submitConferenceRegistration(event)">
   <h3>व्यक्तिगत जानकारी</h3><div class="grid">
-   <div class="field"><label>पंजीयन किसके लिए</label><select required><option value="">चुनें</option><option>युवक</option><option>युवती</option></select></div>
-   <div class="field"><label>पूरा नाम</label><input required placeholder="पूरा नाम"></div>
-   <div class="field"><label>जन्मतिथि</label><input type="date" required></div>
-   <div class="field"><label>रंग / वर्ण</label><input placeholder="जैसे — गोरा, गेहुँआ, साँवला"></div>
-   <div class="field"><label>फोटो</label><input type="file" accept="image/*"><span class="hint">पासपोर्ट आकार की स्पष्ट फोटो चुनें।</span></div>
+   <div class="field"><label>पंजीयन किसके लिए</label><select name="applicant_type" required><option value="">चुनें</option><option value="युवक">युवक</option><option value="युवती">युवती</option></select></div>
+   <div class="field"><label>पूरा नाम</label><input name="full_name" required placeholder="पूरा नाम"></div>
+   <div class="field"><label>जन्मतिथि</label><input name="date_of_birth" type="date" required></div>
+   <div class="field"><label>रंग / वर्ण</label><input name="complexion" placeholder="जैसे — गोरा, गेहुँआ, साँवला"></div>
+   <div class="field"><label>फोटो</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">पासपोर्ट आकार की स्पष्ट फोटो चुनें।</span></div>
   </div>
   <h3 style="margin-top:24px">परिवार का विवरण</h3><div class="grid">
-   <div class="field"><label>पिता का नाम</label><input required placeholder="पिता का पूरा नाम"></div>
-   <div class="field"><label>पिता का व्यवसाय</label><input placeholder="व्यवसाय / नौकरी"></div>
-   <div class="field"><label>माता का नाम</label><input required placeholder="माता का पूरा नाम"></div>
-   <div class="field"><label>माता का व्यवसाय</label><input placeholder="गृहणी / व्यवसाय / नौकरी"></div>
+   <div class="field"><label>पिता का नाम</label><input name="father_name" required placeholder="पिता का पूरा नाम"></div>
+   <div class="field"><label>पिता का व्यवसाय</label><input name="father_occupation" placeholder="व्यवसाय / नौकरी"></div>
+   <div class="field"><label>माता का नाम</label><input name="mother_name" required placeholder="माता का पूरा नाम"></div>
+   <div class="field"><label>माता का व्यवसाय</label><input name="mother_occupation" placeholder="गृहणी / व्यवसाय / नौकरी"></div>
   </div>
   <h3 style="margin-top:24px">गोत्र का विवरण</h3><div class="grid">
-   <div class="field"><label>स्वयं का गोत्र</label><input required placeholder="अपना गोत्र"></div>
-   <div class="field"><label>माता का गोत्र</label><input placeholder="माता का गोत्र"></div>
-   <div class="field"><label>दादी का गोत्र</label><input placeholder="दादी का गोत्र"></div>
+   <div class="field"><label>स्वयं का गोत्र</label><input name="own_gotra" required placeholder="अपना गोत्र"></div>
+   <div class="field"><label>माता का गोत्र</label><input name="mother_gotra" placeholder="माता का गोत्र"></div>
+   <div class="field"><label>दादी का गोत्र</label><input name="grandmother_gotra" placeholder="दादी का गोत्र"></div>
   </div>
   <div style="margin-top:22px;padding:18px 20px;background:#eef5ef;border:1px solid #cbded0;border-left:5px solid #19533f;border-radius:12px">
    <h3 style="margin:0 0 14px;color:#19533f">शैक्षणिक योग्यता एवं व्यवसाय</h3>
    <div class="grid">
-    <div class="field"><label>शैक्षणिक योग्यता</label><input placeholder="जैसे — बी.कॉम., पीजीडीसीए"></div>
-    <div class="field"><label>वर्तमान व्यवसाय</label><input placeholder="नौकरी / व्यवसाय / अध्ययन"></div>
+    <div class="field"><label>शैक्षणिक योग्यता</label><input name="education" placeholder="जैसे — बी.कॉम., पीजीडीसीए"></div>
+    <div class="field"><label>वर्तमान व्यवसाय</label><input name="occupation" placeholder="नौकरी / व्यवसाय / अध्ययन"></div>
    </div>
   </div>
   <h3 style="margin-top:24px">संपर्क एवं पता</h3><div class="grid">
-   <div class="field"><label>मोबाइल नंबर</label><input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"></div>
-   <div class="field"><label>वैकल्पिक मोबाइल नंबर</label><input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
-   <div class="field full"><label>पूरा पता</label><textarea required placeholder="मकान / कॉलोनी / गाँव, तहसील, जिला, राज्य"></textarea></div>
+   <div class="field"><label>मोबाइल नंबर</label><input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field"><label>वैकल्पिक मोबाइल नंबर</label><input name="alternate_mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field full"><label>पूरा पता</label><textarea name="full_address" required placeholder="मकान / कॉलोनी / गाँव, तहसील, जिला, राज्य"></textarea></div>
   </div>
-  <div class="field" style="margin-top:18px"><label><input type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है तथा समिति इसे परिचय सम्मेलन के पंजीयन हेतु उपयोग कर सकती है।</label></div>
-  <p class="hint">ध्यान दें: फोटो और जानकारी अभी केवल फॉर्म में चुनी/भरी जा सकती है; स्थायी अपलोड एवं सुरक्षित रिकॉर्ड हेतु डेटाबेस व्यवस्था जोड़ना बाकी है।</p>
-  <button class="btn">डेमो पंजीयन</button>
+  <div class="field" style="margin-top:18px"><label><input name="consent" type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है तथा समिति इसे परिचय सम्मेलन के पंजीयन हेतु उपयोग कर सकती है।</label></div>
+  <p class="hint">फोटो JPG, PNG या WEBP फॉर्मेट में अधिकतम 5 MB तक अपलोड करें। आपकी जानकारी सार्वजनिक नहीं होगी; समिति के अधिकृत प्रबंधन द्वारा ही देखी जा सकेगी।</p>
+  <p id="conferenceSubmitStatus" class="hint" role="status" aria-live="polite"></p>
+  <button id="conferenceSubmitButton" class="btn" type="submit">पंजीयन जमा करें</button>
  </form>
 </section>
 
@@ -177,6 +178,46 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 <script>
 function showPage(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+async function submitConferenceRegistration(event){
+ event.preventDefault();
+ const form=event.currentTarget, button=document.getElementById('conferenceSubmitButton'), status=document.getElementById('conferenceSubmitStatus');
+ if(!form.reportValidity()) return;
+ const data=new FormData(form);
+ const photo=data.get('photo');
+ button.disabled=true;button.textContent='पंजीयन जमा हो रहा है...';status.textContent='कृपया प्रतीक्षा करें, पेज बंद न करें।';
+ const SUPABASE_URL='https://lobzghfakztfwgecykgx.supabase.co';
+ const SUPABASE_KEY='sb_publishable_ozsN3yBEcq4iIr2b6InM9w_l87gRTLs';
+ const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
+ try{
+  let photoPath=null;
+  if(photo && photo.size){
+   if(photo.size>5*1024*1024) throw new Error('फोटो का आकार 5 MB से अधिक है।');
+   if(!['image/jpeg','image/png','image/webp'].includes(photo.type)) throw new Error('कृपया JPG, PNG या WEBP फोटो अपलोड करें।');
+   const ext=photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg';
+   photoPath='applications/'+crypto.randomUUID()+'.'+ext;
+   const upload=await fetch(SUPABASE_URL+'/storage/v1/object/conference-photos/'+photoPath,{method:'POST',headers:{...headers,'Content-Type':photo.type,'x-upsert':'false'},body:photo});
+   if(!upload.ok){const err=await upload.json().catch(()=>({}));throw new Error(err.message||'फोटो अपलोड नहीं हो सकी।');}
+  }
+  const payload={
+   applicant_type:data.get('applicant_type'),full_name:data.get('full_name'),date_of_birth:data.get('date_of_birth'),
+   complexion:data.get('complexion')||null,father_name:data.get('father_name'),father_occupation:data.get('father_occupation')||null,
+   mother_name:data.get('mother_name'),mother_occupation:data.get('mother_occupation')||null,
+   own_gotra:data.get('own_gotra'),mother_gotra:data.get('mother_gotra')||null,grandmother_gotra:data.get('grandmother_gotra')||null,
+   education:data.get('education')||null,occupation:data.get('occupation')||null,mobile:data.get('mobile'),
+   alternate_mobile:data.get('alternate_mobile')||null,full_address:data.get('full_address'),photo_path:photoPath,consent:true
+  };
+  const response=await fetch(SUPABASE_URL+'/rest/v1/conference_registrations',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});
+  if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.message||err.details||'पंजीयन सेव नहीं हो सका।');}
+  const rows=await response.json();const id=rows&&rows[0]?rows[0].id:null;
+  status.textContent='आपका पंजीयन सफलतापूर्वक जमा हो गया है। पंजीयन संदर्भ क्रमांक: '+(id?id.slice(0,8).toUpperCase():'जमा');
+  status.style.color='#17613f';form.reset();button.textContent='पंजीयन जमा हो गया';
+ }catch(error){
+  status.textContent='पंजीयन जमा नहीं हो सका: '+(error.message||'कृपया पुनः प्रयास करें।');
+  status.style.color='#a12626';button.disabled=false;button.textContent='पंजीयन पुनः जमा करें';
+ }
+}
+
 function demoSubmit(e,name){e.preventDefault();alert(name+' फॉर्म का डेमो देखा गया। अभी डेटा सेव नहीं हुआ है; सर्वर/डेटाबेस जुड़ने के बाद ही वास्तविक आवेदन स्वीकार होंगे।')}
 function checkAge(){const v=document.getElementById('dob').value;if(!v)return;const d=new Date(v),now=new Date();let age=now.getFullYear()-d.getFullYear();const m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))age--;document.getElementById('ageMsg').textContent=age>=18?'आयु पात्रता: 18 वर्ष पूर्ण — प्रारंभिक जाँच पास।':'आयु पात्रता: सदस्यता के लिए 18 वर्ष पूर्ण होना आवश्यक है।'}
 
