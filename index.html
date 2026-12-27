@@ -207,8 +207,8 @@ async function submitConferenceRegistration(event){
  const data=new FormData(form);
  const photo=data.get('photo');
  button.disabled=true;button.textContent='पंजीयन जमा हो रहा है...';status.textContent='कृपया प्रतीक्षा करें, पेज बंद न करें।';
- const SUPABASE_URL='https://lobzghfakztfwgecykgx.supabase.co';
- const SUPABASE_KEY='sb_publishable_ozsN3yBEcq4iIr2b6InM9w_l87gRTLs';
+ const SUPABASE_URL='https://iqbpzkzgumywbbudsnzf.supabase.co';
+ const SUPABASE_KEY='sb_publishable_KB-epe_Ab8CFD1TMWMrYkQ_xqluCZ2c';
  const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
  try{
   let photoPath=null;
@@ -239,8 +239,8 @@ async function submitConferenceRegistration(event){
 }
 
 
-const BHIL_SUPABASE_URL='https://lobzghfakztfwgecykgx.supabase.co';
-const BHIL_SUPABASE_KEY='sb_publishable_ozsN3yBEcq4iIr2b6InM9w_l87gRTLs';
+const BHIL_SUPABASE_URL='https://iqbpzkzgumywbbudsnzf.supabase.co';
+const BHIL_SUPABASE_KEY='sb_publishable_KB-epe_Ab8CFD1TMWMrYkQ_xqluCZ2c';
 let committeeAdminToken=null,committeeApplications=[];
 function adminHeaders(){return {'apikey':BHIL_SUPABASE_KEY,'Authorization':'Bearer '+(committeeAdminToken||BHIL_SUPABASE_KEY),'Content-Type':'application/json'};}
 async function adminLogin(event){
