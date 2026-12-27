@@ -284,7 +284,7 @@ async function showAdminApplication(id){
  const photoBox=document.getElementById('adminPhotoBox');
  if(x.photo_path){
   const r=await fetch(BHIL_SUPABASE_URL+'/storage/v1/object/sign/conference-photos/'+x.photo_path,{method:'POST',headers:adminHeaders(),body:JSON.stringify({expiresIn:300})});
-  const d=await r.json();if(r.ok&&d.signedURL){const url=d.signedURL.startsWith('http')?d.signedURL:BHIL_SUPABASE_URL+ d.signedURL;photoBox.innerHTML='<label>आवेदक का फोटो</label><p><a href="'+url+'" target="_blank" rel="noopener">फोटो देखें (5 मिनट का सुरक्षित लिंक)</a></p>';}else photoBox.textContent='फोटो का सुरक्षित लिंक नहीं खुल सका।';
+  const d=await r.json();if(r.ok&&d.signedURL){const signedPath=d.signedURL.startsWith('/storage/v1/')?d.signedURL:'/storage/v1'+(d.signedURL.startsWith('/')?'':'/')+d.signedURL;const url=d.signedURL.startsWith('http')?d.signedURL:BHIL_SUPABASE_URL+signedPath;photoBox.innerHTML='<label>आवेदक का फोटो</label><p><a href="'+url+'" target="_blank" rel="noopener">फोटो देखें (5 मिनट का सुरक्षित लिंक)</a></p>';}else photoBox.textContent='फोटो का सुरक्षित लिंक नहीं खुल सका।';
  }else{photoBox.textContent='इस आवेदन के साथ फोटो अपलोड नहीं की गई।';}
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
