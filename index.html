@@ -77,7 +77,7 @@ main{max-width:1200px}
 .home-section-head .home-kicker,.home-bottom-card .home-kicker{color:#537c5b}
 .home-section-head h2{margin:8px 0 0;color:#183b2c;font-size:clamp(24px,3vw,34px)}
 .home-section-head>p{max-width:350px;margin:0 0 3px;color:var(--muted);line-height:1.7}
-.home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .home-service-card{position:relative;display:flex;flex-direction:column;min-height:335px;padding:23px;border:1px solid #e2e8df;border-radius:21px;background:#fff;box-shadow:0 8px 24px #183b2c09;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .home-service-card:hover{transform:translateY(-4px);border-color:#cadac9;box-shadow:0 16px 34px #183b2c14}
 .home-card-top{display:flex;align-items:center;justify-content:space-between;color:#728175;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
@@ -100,9 +100,13 @@ main{max-width:1200px}
 .home-bottom-card p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.7}
 .home-contact-card a{color:#24573b;font-size:13px;font-weight:750;text-decoration-thickness:1px;text-underline-offset:3px}
 footer{background:#f8f9f5}
-@media(max-width:900px){.home-hero{grid-template-columns:1fr 0.8fr;gap:12px;padding:34px}.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-service-card:last-child{grid-column:1/-1}}
+@media(max-width:1100px){.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.home-hero{grid-template-columns:1fr 0.8fr;gap:12px;padding:34px}}
 @media(max-width:700px){main{padding-left:15px;padding-right:15px}#home{gap:29px}.home-hero{grid-template-columns:1fr;padding:26px 22px;border-radius:23px}.home-hero h2{font-size:clamp(32px,9vw,44px)}.home-visual{min-height:285px;margin:8px 0 3px}.home-ring-one{width:255px;height:255px}.home-ring-two{width:295px;height:295px}.home-visual-card{width:min(100%,310px);min-height:250px;padding:23px}.home-float-top{top:4px;right:0}.home-float-bottom{bottom:0;left:0}.home-section-head{display:block;margin-bottom:-17px}.home-section-head>p{margin-top:8px}.home-service-grid,.home-bottom-grid{grid-template-columns:1fr}.home-service-card:last-child{grid-column:auto}.home-service-card{min-height:0;padding:21px}.home-bottom-card{padding:20px}}
 @media(prefers-reduced-motion:reduce){.home-action,.home-service-card,.home-card-link span,nav button{transition:none}}
+#matrimonyDirectoryResults .panel{overflow-wrap:anywhere}
+.profile-card-print{display:none}.profile-print-heading{font-size:20pt;color:#174d39;font-weight:800;border-bottom:2px solid #d3ad55;padding-bottom:12px}
+.profile-print-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.profile-print-grid div{padding:12px;border:1px solid #dfe7df;border-radius:10px}.profile-print-grid b,.profile-print-grid span{display:block}.profile-print-grid span{margin-top:5px}.profile-print-note{margin-top:26px;color:#59655c}
+@media print{header,footer,nav,button,#adminLoginBox,#adminApplicationList,#adminApplicationDetail,#matrimonyAdminApplicationsList,#adminMemberAccountsList{display:none!important}#adminMatrimonyTools{border:0;box-shadow:none;padding:0}#adminMatrimonyReport{font-size:10pt}body{background:#fff}main{max-width:none;padding:0}body.print-profile *{visibility:hidden!important}body.print-profile #profileCardPrint,body.print-profile #profileCardPrint *{visibility:visible!important}body.print-profile #profileCardPrint{display:block!important;position:fixed;inset:0;padding:20mm;background:white}}
 </style></head>
 <body>
 <header>
@@ -110,6 +114,7 @@ footer{background:#f8f9f5}
  <nav>
   <button class="active" data-page="home">मुख्य पृष्ठ</button>
   <button data-page="matrimony">परिचय सम्मेलन</button>
+  <button data-page="matrimonyHub">सुरक्षित परिचय मंच</button>
   <button data-page="membership">सदस्य पंजीयन</button>
   <button data-page="support">सदस्य सहयोग योजना</button>
   <button data-page="memories">सम्मेलन की यादें</button>
@@ -156,7 +161,7 @@ footer{background:#f8f9f5}
    <button class="home-card-link" type="button" onclick="showPage('matrimony')">विवरण देखें <span aria-hidden="true">→</span></button>
   </article>
   <article class="home-service-card home-service-membership">
-   <div class="home-card-top"><span>02 / सदस्यता</span><span class="home-card-dot"></span></div>
+   <div class="home-card-top"><span>03 / सदस्यता</span><span class="home-card-dot"></span></div>
    <div class="home-card-icon">👥</div>
    <h3>समिति सदस्य पंजीयन</h3>
    <p>समिति से जुड़ने और व्यक्तिगत सदस्यता से संबंधित जानकारी देखने के लिए आगे बढ़ें।</p>
@@ -164,7 +169,7 @@ footer{background:#f8f9f5}
    <button class="home-card-link" type="button" onclick="showPage('membership')">सदस्यता विकल्प देखें <span aria-hidden="true">→</span></button>
   </article>
   <article class="home-service-card home-service-support">
-   <div class="home-card-top"><span>03 / सहयोग</span><span class="home-card-dot"></span></div>
+   <div class="home-card-top"><span>04 / सहयोग</span><span class="home-card-dot"></span></div>
    <div class="home-card-icon">🤝</div>
    <h3>सदस्य सहयोग राशि योजना</h3>
    <p>पंजीकृत सदस्यों के लिए सूचना, नामिनी और समिति की प्रक्रिया से जुड़ी सहयोग योजना।</p>
@@ -230,8 +235,79 @@ footer{background:#f8f9f5}
   <p id="conferenceSubmitStatus" class="hint" role="status" aria-live="polite"></p>
   <button id="conferenceSubmitButton" class="btn" type="submit">पंजीयन जमा करें</button>
  </form>
-</section>
 
+</section>
+<section id="matrimonyHub" class="hidden">
+ <span class="tag">सुरक्षित डिजिटल परिचय</span><h2 class="section-title">भील समाज युवक-युवती परिचय मंच</h2>
+ <div class="notice"><b>गोपनीयता:</b> परिचय समिति द्वारा स्वीकृत खातों को ही दिखेंगे। पूरा पता सूची में नहीं आएगा। रुचि स्वीकार होने के बाद भी मोबाइल तभी साझा होगा जब दोनों परिवार अलग-अलग सहमति देंगे। युवक की न्यूनतम आयु 21 वर्ष और युवती की 18 वर्ष है। यह खाता समिति सदस्यता और सहयोग योजना से अलग है।</div>
+ <div id="matrimonyLoginPanel" class="panel" style="max-width:650px;margin-top:18px">
+  <h3>मोबाइल OTP से लॉगिन / नया खाता</h3><p class="hint">भारत का 10 अंकों का मोबाइल नंबर दर्ज करें। खाता सत्यापन के बाद समिति की स्वीकृति की प्रतीक्षा करेगा।</p>
+  <form id="matrimonyOtpForm" onsubmit="sendMatrimonyOtp(event)">
+   <div class="row" style="gap:10px;align-items:end;flex-wrap:wrap"><div class="field" style="flex:1;min-width:210px"><label>मोबाइल नंबर</label><input id="matrimonyLoginPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" required></div><button id="matrimonySendOtpButton" class="btn">OTP भेजें</button></div>
+  </form>
+  <form id="matrimonyVerifyForm" class="hidden" onsubmit="verifyMatrimonyOtp(event)" style="margin-top:12px">
+   <div class="row" style="gap:10px;align-items:end;flex-wrap:wrap"><div class="field" style="flex:1;min-width:180px"><label>SMS में आया 6 अंकों का OTP</label><input id="matrimonyOtpCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></div><button id="matrimonyVerifyButton" class="btn">OTP सत्यापित करें</button></div>
+  </form>
+  <p id="matrimonyAuthStatus" class="hint" role="status" aria-live="polite"></p>
+ </div>
+ <div id="matrimonyAccountPanel" class="hidden" style="margin-top:18px">
+  <div class="panel">
+   <div class="row" style="justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 style="margin-bottom:5px">आपका परिचय खाता</h3><p id="matrimonyAccountStatus" class="hint" style="margin:0"></p></div><button class="btn" type="button" onclick="logoutMatrimony()">लॉगआउट</button></div>
+   <div id="matrimonyPendingNotice" class="notice hidden" style="margin-top:14px">समिति आपके खाते की जाँच कर रही है। स्वीकृति तक परिचय खोज और रुचि सुविधाएँ बंद रहेंगी। आप अपना डिजिटल परिचय आवेदन जमा कर सकते हैं।<div id="matrimonyPendingApplicationList" style="margin-top:8px"></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+   <h3 id="matrimonyApplicationHeading">डिजिटल परिचय आवेदन</h3><p class="hint">समिति आवेदन सत्यापित करेगी। मोबाइल और पूरा पता परिचय सूची में नहीं दिखेंगे।</p>
+   <form id="matrimonyApplicationForm" onsubmit="submitMatrimonyApplication(event)">
+    <div class="grid">
+     <div class="field"><label>पंजीयन किसके लिए</label><select name="applicant_type" onchange="validateMatrimonyAge()" required><option value="">चुनें</option><option value="युवक">युवक</option><option value="युवती">युवती</option></select></div>
+     <div class="field"><label>पूरा नाम</label><input name="full_name" required></div>
+     <div class="field"><label>जन्मतिथि</label><input name="date_of_birth" type="date" onchange="validateMatrimonyAge()" required><span id="matrimonyAgeStatus" class="hint"></span></div>
+     <div class="field"><label>रंग / वर्ण (वैकल्पिक)</label><input name="complexion"></div>
+     <div class="field"><label>पिता का नाम</label><input name="father_name" required></div>
+     <div class="field"><label>पिता का व्यवसाय</label><input name="father_occupation"></div>
+     <div class="field"><label>माता का नाम</label><input name="mother_name" required></div>
+     <div class="field"><label>माता का व्यवसाय</label><input name="mother_occupation"></div>
+     <div class="field"><label>स्वयं का गोत्र</label><input name="own_gotra" required></div>
+     <div class="field"><label>माता का गोत्र</label><input name="mother_gotra"></div>
+     <div class="field"><label>दादी का गोत्र</label><input name="grandmother_gotra"></div>
+     <div class="field"><label>शिक्षा</label><input name="education"></div>
+     <div class="field"><label>व्यवसाय / अध्ययन</label><input name="occupation"></div>
+     <div class="field"><label>OTP-सत्यापित मोबाइल</label><input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" readonly required></div>
+     <div class="field"><label>वैकल्पिक मोबाइल</label><input name="alternate_mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div>
+     <div class="field"><label>जिला</label><input name="district" required></div>
+     <div class="field"><label>तहसील / नगर</label><input name="tehsil" required></div>
+     <div class="field full"><label>पूरा निजी पता</label><textarea name="full_address" required placeholder="गाँव / कॉलोनी / मकान सहित"></textarea></div>
+     <div class="field full"><label>फोटो</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span id="matrimonyPhotoHint" class="hint">JPG, PNG या WEBP, अधिकतम 5 MB। फोटो दिखाने की अनुमति अलग से चुनें।</span></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label><input name="consent" type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि जानकारी सही है और समिति इसे सत्यापित कर सकती है।</label></div>
+    <div class="field" style="margin-top:10px"><label><input name="directory_consent" type="checkbox" required style="width:auto"> स्वीकृत होने पर मेरा नाम, आयु, शिक्षा, व्यवसाय, जिला और गोत्र केवल लॉगिन किए हुए स्वीकृत समाज सदस्यों को दिखाने की सहमति देता/देती हूँ।</label></div>
+    <div class="field" style="margin-top:10px"><label><input name="photo_directory_consent" type="checkbox" style="width:auto"> मेरी फोटो भी स्वीकृत सदस्यों को दिखाई जा सकती है।</label></div>
+    <p id="matrimonyApplicationStatus" class="hint" role="status" aria-live="polite"></p><button id="matrimonyApplicationSubmit" class="btn" type="submit">डिजिटल परिचय आवेदन जमा करें</button>
+   </form>
+  </div>
+  <div id="matrimonyApprovedDashboard" class="hidden" style="margin-top:14px">
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:14px">
+    <button id="memberDirectoryButton" class="btn" onclick="showMatrimonyTab('directory')">परिचय खोजें</button>
+    <button id="memberInterestsButton" class="btn" onclick="showMatrimonyTab('interests');loadMatrimonyInterests()">मेरी रुचियाँ</button>
+    <button id="memberContactsButton" class="btn" onclick="showMatrimonyTab('contacts');loadMatrimonyContacts()">सहमति वाले संपर्क</button>
+    <button id="memberApplicationsButton" class="btn" onclick="showMatrimonyTab('applications');loadMyMatrimonyApplications()">मेरे आवेदन</button>
+    <button class="btn" onclick="setMyMatrimonyProfile(false)">मेरा परिचय छिपाएँ</button><button class="btn" onclick="setMyMatrimonyProfile(true)">फिर दिखाएँ</button>
+   </div>
+   <div id="matrimonyDirectoryTab" class="panel"><h3>समिति द्वारा स्वीकृत परिचय</h3>
+    <form id="matrimonyDirectoryFilters" onsubmit="loadMatrimonyDirectory(event)"><div class="grid">
+     <div class="field"><label>युवक / युवती</label><select name="p_gender"><option value="">सभी</option><option>युवक</option><option>युवती</option></select></div>
+     <div class="field"><label>न्यूनतम आयु</label><input name="p_min_age" type="number" min="18" max="80"></div><div class="field"><label>अधिकतम आयु</label><input name="p_max_age" type="number" min="18" max="80"></div>
+     <div class="field"><label>शिक्षा</label><input name="p_education"></div><div class="field"><label>व्यवसाय</label><input name="p_occupation"></div><div class="field"><label>जिला</label><input name="p_district"></div>
+     <div class="field"><label>तहसील / नगर</label><input name="p_tehsil"></div><div class="field"><label>गोत्र</label><input name="p_gotra"></div><div class="field"><label>फोटो</label><select name="p_has_photo"><option value="">सभी</option><option value="true">फोटो उपलब्ध</option><option value="false">फोटो नहीं</option></select></div>
+     <div class="field"><label>नाम / जानकारी खोजें</label><input name="p_search"></div></div><button class="btn" style="margin-top:12px">परिचय खोजें</button></form>
+    <p id="matrimonyDirectoryStatus" class="hint" role="status" aria-live="polite"></p><div id="matrimonyDirectoryResults" class="cards"></div>
+   </div>
+   <div id="matrimonyInterestsTab" class="panel hidden"><h3>मेरी रुचियाँ</h3><p class="hint">संपर्क साझा करने के लिए दोनों परिवार अलग सहमति देंगे।</p><div id="matrimonyInterestsList"></div></div>
+   <div id="matrimonyContactsTab" class="panel hidden"><h3>सहमति वाले संपर्क</h3><p class="hint">दोनों परिवारों की सक्रिय सहमति के बाद ही मोबाइल दिखेगा।</p><div id="matrimonyContactsList"></div></div>
+   <div id="matrimonyApplicationsTab" class="panel hidden"><h3>मेरे आवेदन</h3><div id="matrimonyMyApplicationsList"></div></div>
+  </div>
+ </div>
+</section>
 <section id="membership" class="hidden">
  <span class="tag">निःशुल्क व्यक्तिगत सदस्यता</span><h2 class="section-title">समिति सदस्य पंजीयन</h2>
  <div class="notice"><b>निर्धारित नियम:</b> न्यूनतम आयु 18 वर्ष पूर्ण • प्रत्येक व्यक्ति की अलग सदस्यता • पंजीयन शुल्क ₹0 • मृत्यु उपरांत सहयोग योजना के लिए अलग सहमति।</div>
@@ -314,6 +390,14 @@ footer{background:#f8f9f5}
   <p id="adminListStatus" class="hint" role="status" aria-live="polite"></p>
   <div id="adminApplicationList"></div>
   <div id="adminApplicationDetail" class="panel hidden" style="margin-top:18px"></div>
+  <div class="panel" id="matrimonyAdminTools" style="margin-top:18px">
+   <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin-bottom:5px">डिजिटल परिचय मंच</h3><p class="hint" style="margin:0">नए आवेदन, सदस्य खाता स्वीकृति और गोपनीयता-सुरक्षित रिपोर्ट।</p></div><button class="btn" onclick="loadMatrimonyAdminData()">सूची रीफ्रेश करें</button></div>
+   <div class="field" style="max-width:260px;margin:14px 0"><label>आवेदन स्थिति</label><select id="adminMatrimonyStatusFilter" onchange="renderAdminMatrimonyApplications()"><option value="सभी">सभी आवेदन</option><option>प्राप्त</option><option>जाँचाधीन</option><option>सुधार हेतु वापस</option><option>स्वीकृत</option><option>अस्वीकृत</option></select></div>
+   <h4>डिजिटल परिचय आवेदन</h4><div id="adminMatrimonyApplicationsList"></div><div id="adminMatrimonyApplicationDetail" class="panel hidden" style="margin-top:12px"></div>
+   <h4 style="margin-top:20px">लॉगिन खाते</h4><div id="adminMemberAccountsList"></div>
+   <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px"><h4 style="margin:0">स्वीकृत परिचय रिपोर्ट</h4><div class="row" style="gap:8px"><button class="btn" onclick="exportMatrimonyReport()">Excel के लिए CSV</button><button class="btn" onclick="printMatrimonyReport()">प्रिंट / PDF</button></div></div>
+   <div id="adminMatrimonyReport" class="table-wrap" style="margin-top:10px"></div><div id="profileCardPrint" class="profile-card-print"></div>
+  </div>
  </div>
 </section>
 </main>
@@ -377,10 +461,10 @@ async function adminLogin(event){
   if(!check.ok)throw new Error('Admin अनुमति जाँची नहीं जा सकी।');
   const allowed=await check.json();if(!allowed.length)throw new Error('इस ईमेल को समिति Admin की अनुमति नहीं मिली है।');
   document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminDashboard').classList.remove('hidden');
-  document.getElementById('adminPassword').value='';status.textContent='';await loadAdminApplications();
+  document.getElementById('adminPassword').value='';status.textContent='';await loadAdminApplications();await loadMatrimonyAdminData();
  }catch(e){committeeAdminToken=null;status.textContent=e.message||'लॉगिन असफल।';}finally{button.disabled=false;}
 }
-function adminLogout(){committeeAdminToken=null;committeeApplications=[];document.getElementById('adminDashboard').classList.add('hidden');document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminApplicationList').innerHTML='';document.getElementById('adminApplicationDetail').classList.add('hidden');}
+function adminLogout(){committeeAdminToken=null;committeeApplications=[];adminMatrimonyApplications=[];adminMemberAccounts=[];adminMatrimonyReports=[];document.getElementById('adminDashboard').classList.add('hidden');document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminApplicationList').innerHTML='';document.getElementById('adminApplicationDetail').classList.add('hidden');document.getElementById('adminMatrimonyApplicationsList').innerHTML='';document.getElementById('adminMemberAccountsList').innerHTML='';document.getElementById('adminMatrimonyReport').innerHTML='';}
 async function loadAdminApplications(){
  const status=document.getElementById('adminListStatus');status.textContent='आवेदन लोड हो रहे हैं...';
  try{
@@ -418,6 +502,156 @@ async function saveAdminReview(id){
  document.getElementById('adminTotalCount').textContent=committeeApplications.length;
  document.getElementById('adminPendingCount').textContent=committeeApplications.filter(x=>['प्राप्त','जाँचाधीन'].includes(x.status)).length;
  document.getElementById('adminApprovedCount').textContent=committeeApplications.filter(x=>x.status==='स्वीकृत').length;
+}
+
+
+let matrimonySession=null,matrimonyAccountState=null,matrimonyCorrectionId=null,matrimonyExistingPhotoPath=null;
+let committeeMatrimonyApps=[],committeeMemberAccounts=[],committeeProfileReport=[];
+function matrimonyHeaders(admin=false){const token=admin?committeeAdminToken:matrimonySession?.access_token;return {'apikey':BHIL_SUPABASE_KEY,'Authorization':'Bearer '+(token||BHIL_SUPABASE_KEY),'Content-Type':'application/json'};}
+async function matrimonyRpc(name,body={},admin=false){
+ const token=admin?committeeAdminToken:matrimonySession?.access_token;if(!token)throw new Error('लॉगिन आवश्यक है।');
+ const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:matrimonyHeaders(admin),body:JSON.stringify(body)});
+ const data=await r.json().catch(()=>null);if(!r.ok)throw new Error(data?.message||data?.details||'अनुरोध पूरा नहीं हुआ।');return data;
+}
+function phoneDigits(v){return String(v||'').replace(/\D/g,'').slice(-10);}
+function calcMatrimonyAge(dob){if(!dob)return 0;const d=new Date(dob+'T00:00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a;}
+function validateMatrimonyAge(){
+ const f=document.getElementById('matrimonyApplicationForm');if(!f)return;const g=f.elements.namedItem('applicant_type').value,dob=f.elements.namedItem('date_of_birth'),min=g==='युवक'?21:g==='युवती'?18:0;
+ if(min){const d=new Date();d.setFullYear(d.getFullYear()-min);dob.max=d.toISOString().slice(0,10);}
+ if(!dob.value||!min){dob.setCustomValidity('');document.getElementById('matrimonyAgeStatus').textContent=min?'न्यूनतम आयु '+min+' वर्ष है।':'';return;}
+ const ok=calcMatrimonyAge(dob.value)>=min;dob.setCustomValidity(ok?'':'न्यूनतम आयु '+min+' वर्ष पूर्ण होना आवश्यक है।');
+ document.getElementById('matrimonyAgeStatus').textContent=ok?'आयु जाँच पूरी।':'न्यूनतम आयु '+min+' वर्ष पूर्ण होना आवश्यक है।';
+}
+async function sendMatrimonyOtp(e){
+ e.preventDefault();const phone=phoneDigits(document.getElementById('matrimonyLoginPhone').value),status=document.getElementById('matrimonyAuthStatus'),btn=document.getElementById('matrimonySendOtpButton');
+ if(phone.length!==10){status.textContent='10 अंकों का मोबाइल नंबर दर्ज करें।';return;}btn.disabled=true;status.textContent='OTP भेजा जा रहा है...';
+ try{const r=await fetch(BHIL_SUPABASE_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':BHIL_SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({phone:'+91'+phone,create_user:true})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||'OTP भेजा नहीं जा सका।');
+  document.getElementById('matrimonyVerifyForm').classList.remove('hidden');status.textContent='OTP SMS द्वारा भेजा गया है। 6 अंकों का कोड दर्ज करें।';
+ }catch(err){status.textContent=(err.message||'OTP सेवा उपलब्ध नहीं है।')+' SMS provider चालू होने की आवश्यकता हो सकती है।';}finally{btn.disabled=false;}
+}
+async function verifyMatrimonyOtp(e){
+ e.preventDefault();const phone=phoneDigits(document.getElementById('matrimonyLoginPhone').value),otp=document.getElementById('matrimonyOtpCode').value.trim(),status=document.getElementById('matrimonyAuthStatus'),btn=document.getElementById('matrimonyVerifyButton');btn.disabled=true;status.textContent='मोबाइल सत्यापन जाँचा जा रहा है...';
+ try{const r=await fetch(BHIL_SUPABASE_URL+'/auth/v1/verify',{method:'POST',headers:{'apikey':BHIL_SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({phone:'+91'+phone,token:otp,type:'sms'})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||'OTP सही नहीं है।');
+  matrimonySession={access_token:d.access_token,user:d.user};const a=await matrimonyRpc('ensure_member_account');matrimonyAccountState=Array.isArray(a)?a[0]?.status:a?.status;
+  document.getElementById('matrimonyLoginPanel').classList.add('hidden');document.getElementById('matrimonyAccountPanel').classList.remove('hidden');
+  document.querySelector('#matrimonyApplicationForm [name="mobile"]').value=phoneDigits(d.user?.phone||phone);
+  document.getElementById('matrimonyAccountStatus').textContent=matrimonyAccountState==='approved'?'खाता समिति द्वारा स्वीकृत है।':matrimonyAccountState==='suspended'?'खाता फिलहाल रोका गया है। समिति से संपर्क करें।':'OTP सत्यापित है। समिति खाते की स्वीकृति करेगी।';
+  document.getElementById('matrimonyPendingNotice').classList.toggle('hidden',matrimonyAccountState==='approved');
+  document.getElementById('matrimonyApprovedDashboard').classList.toggle('hidden',matrimonyAccountState==='suspended');
+  const ok=matrimonyAccountState==='approved';['memberDirectoryButton','memberInterestsButton','memberContactsButton'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!ok));
+  document.getElementById('matrimonyApplicationsTab').classList.toggle('hidden',ok);document.getElementById('matrimonyDirectoryTab').classList.toggle('hidden',!ok);
+  document.getElementById('matrimonyInterestsTab').classList.add('hidden');document.getElementById('matrimonyContactsTab').classList.add('hidden');
+  status.textContent='मोबाइल सत्यापित हो गया।';await loadMyMatrimonyApplications();if(ok)await loadMatrimonyDirectory();
+ }catch(err){matrimonySession=null;status.textContent=err.message||'सत्यापन असफल।';}finally{btn.disabled=false;}
+}
+function logoutMatrimony(){
+ matrimonySession=null;matrimonyAccountState=null;matrimonyCorrectionId=null;matrimonyExistingPhotoPath=null;
+ document.getElementById('matrimonyAccountPanel').classList.add('hidden');document.getElementById('matrimonyLoginPanel').classList.remove('hidden');document.getElementById('matrimonyVerifyForm').classList.add('hidden');document.getElementById('matrimonyOtpCode').value='';document.getElementById('matrimonyAuthStatus').textContent='';
+ document.getElementById('matrimonyApplicationForm').reset();document.getElementById('matrimonyApplicationStatus').textContent='';['matrimonyDirectoryResults','matrimonyInterestsList','matrimonyContactsList','matrimonyMyApplicationsList','matrimonyPendingApplicationList'].forEach(id=>document.getElementById(id).innerHTML='');
+}
+function showMatrimonyTab(name){['directory','interests','contacts','applications'].forEach(n=>document.getElementById('matrimony'+n.charAt(0).toUpperCase()+n.slice(1)+'Tab').classList.toggle('hidden',n!==name));}
+async function submitMatrimonyApplication(e){
+ e.preventDefault();if(!matrimonySession)return;const f=e.currentTarget,fd=new FormData(f),status=document.getElementById('matrimonyApplicationStatus'),btn=document.getElementById('matrimonyApplicationSubmit'),photo=fd.get('photo');
+ if(phoneDigits(fd.get('mobile'))!==phoneDigits(matrimonySession.user?.phone)){status.textContent='सत्यापित मोबाइल और आवेदन का मोबाइल एक होना चाहिए।';return;}
+ const minAge=fd.get('applicant_type')==='युवक'?21:18;if(calcMatrimonyAge(fd.get('date_of_birth'))<minAge){status.textContent='न्यूनतम आयु '+minAge+' वर्ष पूर्ण होना आवश्यक है।';return;}
+ btn.disabled=true;status.textContent='आवेदन सुरक्षित रूप से जमा हो रहा है...';
+ try{
+  let photoPath=matrimonyExistingPhotoPath;
+  if(photo&&photo.size){if(photo.size>5*1024*1024)throw new Error('फोटो 5 MB से बड़ी है।');if(!['image/jpeg','image/png','image/webp'].includes(photo.type))throw new Error('केवल JPG, PNG या WEBP फोटो चुनें।');
+   const ext=photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg';photoPath='profiles/'+matrimonySession.user.id+'/'+crypto.randomUUID()+'.'+ext;
+   const up=await fetch(BHIL_SUPABASE_URL+'/storage/v1/object/matrimony-photos/'+photoPath,{method:'POST',headers:{...matrimonyHeaders(),'Content-Type':photo.type,'x-upsert':'false'},body:photo});if(!up.ok){const x=await up.json().catch(()=>({}));throw new Error(x.message||'फोटो अपलोड नहीं हुई।');}
+  }
+  const p={applicant_type:fd.get('applicant_type'),full_name:fd.get('full_name').trim(),date_of_birth:fd.get('date_of_birth'),complexion:fd.get('complexion')||null,
+   father_name:fd.get('father_name').trim(),father_occupation:fd.get('father_occupation')||null,mother_name:fd.get('mother_name').trim(),mother_occupation:fd.get('mother_occupation')||null,
+   own_gotra:fd.get('own_gotra').trim(),mother_gotra:fd.get('mother_gotra')||null,grandmother_gotra:fd.get('grandmother_gotra')||null,education:fd.get('education')||null,occupation:fd.get('occupation')||null,
+   mobile:phoneDigits(fd.get('mobile')),alternate_mobile:phoneDigits(fd.get('alternate_mobile'))||null,full_address:fd.get('full_address').trim(),district:fd.get('district').trim(),tehsil:fd.get('tehsil').trim(),photo_path:photoPath,
+   consent:fd.has('consent'),directory_consent:fd.has('directory_consent'),photo_directory_consent:fd.has('photo_directory_consent')};
+  if(matrimonyCorrectionId){const changes={...p};delete changes.consent;delete changes.directory_consent;await matrimonyRpc('submit_matrimony_correction',{p_application_id:matrimonyCorrectionId,p_changes:changes});status.textContent='सुधार भेजा गया। समिति फिर से जाँच करेगी।';matrimonyCorrectionId=null;matrimonyExistingPhotoPath=null;document.getElementById('matrimonyApplicationHeading').textContent='डिजिटल परिचय आवेदन';btn.textContent='डिजिटल परिचय आवेदन जमा करें';}
+  else{p.submitted_by_user_id=matrimonySession.user.id;const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=application_number,status',{method:'POST',headers:{...matrimonyHeaders(),'Prefer':'return=representation'},body:JSON.stringify(p)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.details||'आवेदन जमा नहीं हुआ।');const row=Array.isArray(d)?d[0]:d;status.textContent='आवेदन क्रमांक BSJ-APP-'+String(row.application_number).padStart(5,'0')+' जमा हुआ।';}
+  f.reset();document.querySelector('#matrimonyApplicationForm [name="mobile"]').value=phoneDigits(matrimonySession.user?.phone);document.getElementById('matrimonyPhotoHint').textContent='JPG, PNG या WEBP, अधिकतम 5 MB। फोटो दिखाने की अनुमति अलग से चुनें।';if(matrimonyAccountState==='approved')await loadMyMatrimonyApplications();else await loadMyMatrimonyApplications();
+ }catch(err){status.textContent='आवेदन जमा नहीं हुआ: '+(err.message||'कृपया पुनः प्रयास करें।');}finally{btn.disabled=false;}
+}
+async function loadMyMatrimonyApplications(){
+ if(!matrimonySession)return;const root=document.getElementById('matrimonyMyApplicationsList');
+ try{const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=id,application_number,status,review_note,created_at&submitted_by_user_id=eq.'+encodeURIComponent(matrimonySession.user.id)+'&order=created_at.desc',{headers:matrimonyHeaders()});const d=await r.json();if(!r.ok)throw new Error(d.message||'आवेदन नहीं खुला।');
+  const html=d.length?d.map(x=>'<div class="panel" style="margin-top:8px"><b>BSJ-APP-'+safeAdminText(String(x.application_number).padStart(5,'0'))+'</b> <span class="tag">'+safeAdminText(x.status)+'</span><p class="hint">'+safeAdminText(x.review_note||'कोई अतिरिक्त टिप्पणी नहीं।')+'</p>'+(x.status==='सुधार हेतु वापस'?'<button class="btn" onclick="startMatrimonyCorrection(\''+x.id+'\')">सुधार करें</button>':'')+'</div>').join(''):'<p class="hint">इस खाते से अभी कोई डिजिटल परिचय आवेदन नहीं है।</p>';
+  root.innerHTML=html;document.getElementById('matrimonyPendingApplicationList').innerHTML=matrimonyAccountState==='approved'?'':html;
+ }catch(err){root.innerHTML='<p class="hint">'+safeAdminText(err.message)+'</p>';}
+}
+async function startMatrimonyCorrection(id){
+ try{const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=*&id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:matrimonyHeaders()});const d=await r.json();if(!r.ok||!d.length)throw new Error('सुधार आवेदन नहीं खुला।');const x=d[0],f=document.getElementById('matrimonyApplicationForm');
+  Object.keys(x).forEach(k=>{const el=f.elements.namedItem(k);if(el&&el.type!=='file'&&el.type!=='checkbox')el.value=x[k]??'';});f.elements.namedItem('consent').checked=true;f.elements.namedItem('directory_consent').checked=true;f.elements.namedItem('photo_directory_consent').checked=!!x.photo_directory_consent;
+  f.elements.namedItem('mobile').value=phoneDigits(matrimonySession.user?.phone);matrimonyCorrectionId=id;matrimonyExistingPhotoPath=x.photo_path||null;document.getElementById('matrimonyApplicationHeading').textContent='आवेदन में सुधार';document.getElementById('matrimonyApplicationSubmit').textContent='सुधार फिर से जमा करें';document.getElementById('matrimonyPhotoHint').textContent=x.photo_path?'पहले की फोटो सुरक्षित है। नई फोटो चुनने पर बदलेगी।':'JPG, PNG या WEBP, अधिकतम 5 MB।';validateMatrimonyAge();f.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){alert(err.message||'सुधार फॉर्म नहीं खुला।');}
+}
+async function loadMatrimonyDirectory(e){
+ if(e)e.preventDefault();if(matrimonyAccountState!=='approved')return;const f=new FormData(document.getElementById('matrimonyDirectoryFilters')),a={};
+ ['p_gender','p_search','p_education','p_occupation','p_district','p_tehsil','p_gotra'].forEach(k=>a[k]=String(f.get(k)||'').trim()||null);
+ a.p_min_age=f.get('p_min_age')?Number(f.get('p_min_age')):null;a.p_max_age=f.get('p_max_age')?Number(f.get('p_max_age')):null;a.p_has_photo=f.get('p_has_photo')===''?null:f.get('p_has_photo')==='true';
+ const status=document.getElementById('matrimonyDirectoryStatus'),root=document.getElementById('matrimonyDirectoryResults');status.textContent='परिचय खोजे जा रहे हैं...';
+ try{const d=await matrimonyRpc('get_matrimony_directory',a);root.innerHTML=d?.length?d.map(p=>'<article class="panel"><div class="row" style="justify-content:space-between"><span class="tag">'+safeAdminText(p.profile_code)+'</span><span class="tag">समिति सत्यापित</span></div><h3>'+safeAdminText(p.full_name)+'</h3><p class="hint">'+safeAdminText(p.gender)+' • '+safeAdminText(p.age)+' वर्ष</p><p class="hint">जिला / तहसील: '+safeAdminText(p.district)+' / '+safeAdminText(p.tehsil)+'<br>गोत्र: '+safeAdminText(p.own_gotra)+' • शिक्षा: '+safeAdminText(p.education)+'<br>व्यवसाय: '+safeAdminText(p.occupation)+'<br>पिता: '+safeAdminText(p.father_name)+' • माता: '+safeAdminText(p.mother_name)+'</p>'+(p.photo_path?'<button class="btn" onclick="viewMatrimonyPhoto(\''+safeAdminText(p.photo_path)+'\')">अनुमति वाली फोटो देखें</button>':'')+' <button class="btn" onclick="sendMatrimonyInterest(\''+p.profile_id+'\')">रुचि भेजें</button></article>').join(''):'<div class="panel">इस खोज में कोई स्वीकृत परिचय नहीं मिला।</div>';status.textContent=(d?.length||0)+' स्वीकृत परिचय मिले।';}
+ catch(err){status.textContent=err.message||'सूची लोड नहीं हुई।';}
+}
+async function viewMatrimonyPhoto(path){
+ try{const safe=String(path).split('/').map(encodeURIComponent).join('/'),r=await fetch(BHIL_SUPABASE_URL+'/storage/v1/object/sign/matrimony-photos/'+safe,{method:'POST',headers:matrimonyHeaders(),body:JSON.stringify({expiresIn:300})}),d=await r.json();if(!r.ok||!d.signedURL)throw new Error(d.message||'फोटो नहीं खुली।');
+  const signed=d.signedURL.startsWith('/storage/v1/')?d.signedURL:'/storage/v1'+(d.signedURL.startsWith('/')?'':'/')+d.signedURL;document.getElementById('photoViewerImage').src=d.signedURL.startsWith('http')?d.signedURL:BHIL_SUPABASE_URL+signed;document.getElementById('photoViewerImage').alt='स्वीकृत परिचय की फोटो';document.getElementById('photoViewerCaption').textContent='सहमति के अनुसार स्वीकृत सदस्य के लिए उपलब्ध';document.getElementById('photoViewer').classList.add('open');document.body.style.overflow='hidden';
+ }catch(err){alert(err.message||'फोटो नहीं खुली।');}
+}
+async function sendMatrimonyInterest(id){try{await matrimonyRpc('send_matrimony_interest',{p_target_profile_id:id});alert('रुचि अनुरोध भेज दिया गया।');showMatrimonyTab('interests');await loadMatrimonyInterests();}catch(err){alert(err.message||'रुचि अनुरोध नहीं भेजा गया।');}}
+async function loadMatrimonyInterests(){
+ const root=document.getElementById('matrimonyInterestsList');root.innerHTML='<p class="hint">अनुरोध लोड हो रहे हैं...</p>';
+ try{const d=await matrimonyRpc('list_my_matrimony_interests');root.innerHTML=d?.length?d.map(x=>'<div class="panel" style="margin-top:8px"><b>'+safeAdminText(x.counter_profile_code)+' • '+safeAdminText(x.counter_name)+'</b> <span class="tag">'+safeAdminText(x.direction)+' / '+safeAdminText(x.request_status)+'</span><p class="hint">'+safeAdminText(x.counter_gender)+' • '+safeAdminText(x.counter_age)+' वर्ष • '+safeAdminText(x.counter_district)+' • '+safeAdminText(x.counter_education)+'</p>'+(x.direction==='प्राप्त'&&['pending','later'].includes(x.request_status)?'<button class="btn" onclick="respondMatrimonyInterest(\''+x.request_id+'\',\'accepted\')">स्वीकार करें</button> <button class="btn" onclick="respondMatrimonyInterest(\''+x.request_id+'\',\'declined\')">अस्वीकार करें</button> <button class="btn" onclick="respondMatrimonyInterest(\''+x.request_id+'\',\'later\')">बाद में</button>':'')+(x.request_status==='accepted'?'<p><button class="btn" onclick="setMatrimonyConsent(\''+x.request_id+'\',true)">संपर्क साझा करने की सहमति</button> <button class="btn" onclick="setMatrimonyConsent(\''+x.request_id+'\',false)">सहमति वापस लें</button></p>':'')+'</div>').join(''):'<p class="hint">अभी कोई रुचि अनुरोध नहीं है।</p>';}catch(err){root.innerHTML='<p class="hint">'+safeAdminText(err.message)+'</p>';}
+}
+async function respondMatrimonyInterest(id,response){try{await matrimonyRpc('respond_to_matrimony_interest',{p_request_id:id,p_response:response});await loadMatrimonyInterests();}catch(err){alert(err.message||'जवाब सेव नहीं हुआ।');}}
+async function setMatrimonyConsent(id,consent){try{await matrimonyRpc('set_matrimony_family_consent',{p_request_id:id,p_consent:consent});await loadMatrimonyInterests();await loadMatrimonyContacts();}catch(err){alert(err.message||'सहमति सेव नहीं हुई।');}}
+async function loadMatrimonyContacts(){
+ const root=document.getElementById('matrimonyContactsList');root.innerHTML='<p class="hint">सहमति जाँची जा रही है...</p>';
+ try{const d=await matrimonyRpc('get_my_approved_contacts');root.innerHTML=d?.length?d.map(x=>'<div class="panel" style="margin-top:8px"><span class="tag">'+safeAdminText(x.profile_code)+'</span><h4>'+safeAdminText(x.full_name)+'</h4><p>मोबाइल: <a href="tel:'+safeAdminText(x.mobile)+'">'+safeAdminText(x.mobile)+'</a></p>'+(x.alternate_mobile?'<p>वैकल्पिक मोबाइल: <a href="tel:'+safeAdminText(x.alternate_mobile)+'">'+safeAdminText(x.alternate_mobile)+'</a></p>':'')+'<p class="hint">दोनों परिवारों की सक्रिय सहमति से उपलब्ध।</p></div>').join(''):'<p class="hint">अभी दोतरफा सहमति वाला संपर्क नहीं है।</p>';}catch(err){root.innerHTML='<p class="hint">'+safeAdminText(err.message)+'</p>';}
+}
+async function setMyMatrimonyProfile(active){try{await matrimonyRpc('set_my_matrimony_profile_active',{p_active:active});alert(active?'परिचय फिर से सक्रिय है।':'परिचय छिपा दिया गया और संपर्क सहमतियाँ वापस ली गईं।');if(active)await loadMatrimonyDirectory();}catch(err){alert(err.message||'परिचय स्थिति नहीं बदली।');}}
+let adminMatrimonyApplications=[],adminMemberAccounts=[],adminMatrimonyReports=[];
+async function loadMatrimonyAdminData(){
+ if(!committeeAdminToken)return;const ar=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=*&order=created_at.desc',{headers:adminHeaders()});
+ try{const [apps,users,profiles]=await Promise.all([ar.json(),matrimonyRpc('admin_list_member_accounts',{},true),fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_profiles?select=id,profile_code,full_name,applicant_type,date_of_birth,district,tehsil,education,occupation,own_gotra,mother_gotra,grandmother_gotra,father_name,mother_name,status,active,owner_user_id&order=created_at.desc',{headers:adminHeaders()}).then(r=>r.json())]);
+  if(!ar.ok)throw new Error(apps.message||'डिजिटल आवेदन सूची नहीं खुली।');adminMatrimonyApplications=apps;adminMemberAccounts=users||[];adminMatrimonyReports=profiles||[];renderAdminMatrimonyApplications();renderAdminMemberAccounts();renderAdminMatrimonyReport();
+ }catch(err){document.getElementById('adminMatrimonyApplicationsList').innerHTML='<p class="hint">'+safeAdminText(err.message)+'</p>';}
+}
+function renderAdminMatrimonyApplications(){
+ const root=document.getElementById('adminMatrimonyApplicationsList'),f=document.getElementById('adminMatrimonyStatusFilter')?.value||'सभी',d=adminMatrimonyApplications.filter(x=>f==='सभी'||x.status===f);
+ root.innerHTML=d.length?d.map(x=>'<div class="panel" style="margin-top:8px"><b>BSJ-APP-'+safeAdminText(String(x.application_number).padStart(5,'0'))+' • '+safeAdminText(x.full_name)+'</b><div class="hint">'+safeAdminText(x.applicant_type)+' • '+safeAdminText(x.mobile)+' • '+safeAdminText(x.district)+' • '+safeAdminText(x.status)+'</div><button class="btn" style="margin-top:8px" onclick="showMatrimonyAdminApplication(\''+x.id+'\')">विवरण / सत्यापन</button></div>').join(''):'<p class="hint">इस स्थिति में कोई डिजिटल आवेदन नहीं है।</p>';
+}
+async function showMatrimonyAdminApplication(id){
+ const x=adminMatrimonyApplications.find(a=>a.id===id);if(!x)return;const box=document.getElementById('adminMatrimonyApplicationDetail');box.classList.remove('hidden');
+ const fields=[['क्रमांक','BSJ-APP-'+String(x.application_number).padStart(5,'0')],['आवेदक',x.applicant_type],['नाम',x.full_name],['जन्मतिथि',x.date_of_birth],['रंग',x.complexion],['पिता',x.father_name],['पिता व्यवसाय',x.father_occupation],['माता',x.mother_name],['माता व्यवसाय',x.mother_occupation],['स्वयं का गोत्र',x.own_gotra],['माता का गोत्र',x.mother_gotra],['दादी का गोत्र',x.grandmother_gotra],['शिक्षा',x.education],['व्यवसाय',x.occupation],['मोबाइल',x.mobile],['वैकल्पिक मोबाइल',x.alternate_mobile],['जिला / तहसील',x.district+' / '+x.tehsil],['पूरा पता',x.full_address],['फोटो सूची सहमति',x.photo_directory_consent?'हाँ':'नहीं'],['टिप्पणी',x.review_note]];
+ box.innerHTML='<h3>डिजिटल आवेदन सत्यापन</h3><div class="grid">'+fields.map(a=>'<div class="field"><label>'+safeAdminText(a[0])+'</label><div>'+safeAdminText(a[1])+'</div></div>').join('')+'</div><div id="matrimonyAdminPhotoBox" style="margin-top:10px"></div><div class="field" style="margin-top:12px"><label>स्थिति</label><select id="adminMatrimonyReviewStatus"><option>प्राप्त</option><option>जाँचाधीन</option><option>सुधार हेतु वापस</option><option>स्वीकृत</option><option>अस्वीकृत</option></select></div><div class="field" style="margin-top:8px"><label>समिति टिप्पणी</label><textarea id="adminMatrimonyReviewNote"></textarea></div><button class="btn" style="margin-top:10px" onclick="saveMatrimonyAdminReview(\''+x.id+'\')">स्थिति सेव करें</button><p id="adminMatrimonyReviewMessage" class="hint"></p>';
+ document.getElementById('adminMatrimonyReviewStatus').value=x.status;document.getElementById('adminMatrimonyReviewNote').value=x.review_note||'';
+ const pb=document.getElementById('matrimonyAdminPhotoBox');if(!x.photo_path){pb.textContent='इस आवेदन में फोटो नहीं है।';return;}
+ try{const path=x.photo_path.split('/').map(encodeURIComponent).join('/'),r=await fetch(BHIL_SUPABASE_URL+'/storage/v1/object/sign/matrimony-photos/'+path,{method:'POST',headers:adminHeaders(),body:JSON.stringify({expiresIn:300})}),d=await r.json();if(!r.ok||!d.signedURL)throw new Error();const signed=d.signedURL.startsWith('/storage/v1/')?d.signedURL:'/storage/v1'+(d.signedURL.startsWith('/')?'':'/')+d.signedURL;const url=d.signedURL.startsWith('http')?d.signedURL:BHIL_SUPABASE_URL+signed;pb.innerHTML='<a href="'+url+'" target="_blank" rel="noopener">निजी फोटो देखें (5 मिनट लिंक)</a>';}catch{pb.textContent='फोटो का सुरक्षित लिंक नहीं बना।'}
+}
+async function saveMatrimonyAdminReview(id){
+ const status=document.getElementById('adminMatrimonyReviewStatus').value,note=document.getElementById('adminMatrimonyReviewNote').value.trim()||null,msg=document.getElementById('adminMatrimonyReviewMessage');
+ const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...adminHeaders(),'Prefer':'return=minimal'},body:JSON.stringify({status,review_note:note})});if(!r.ok){const d=await r.json().catch(()=>({}));msg.textContent=d.message||'स्थिति सेव नहीं हुई।';return;}msg.textContent='स्थिति सेव हुई।';await loadMatrimonyAdminData();
+}
+function renderAdminMemberAccounts(){
+ const root=document.getElementById('adminMemberAccountsList');root.innerHTML=adminMemberAccounts.length?adminMemberAccounts.map(a=>'<div class="panel" style="margin-top:8px"><b>'+safeAdminText(a.phone_e164)+'</b><div class="hint">'+safeAdminText(a.profile_name||'profile से नहीं जुड़ा')+' • '+safeAdminText(a.account_status)+'</div>'+(a.account_status!=='approved'?'<button class="btn" onclick="setAdminMemberStatus(\''+a.account_user_id+'\',\'approved\')">खाता स्वीकृत करें</button>':'<button class="btn" onclick="setAdminMemberStatus(\''+a.account_user_id+'\',\'suspended\')">खाता रोकें</button>')+' <button class="btn" onclick="setAdminMemberStatus(\''+a.account_user_id+'\',\'pending\')">लंबित करें</button></div>').join(''):'<p class="hint">अभी OTP से कोई खाता नहीं बना।</p>';
+}
+async function setAdminMemberStatus(id,status){try{await matrimonyRpc('admin_set_member_status',{p_user_id:id,p_status:status},true);await loadMatrimonyAdminData();}catch(err){alert(err.message||'खाता स्थिति नहीं बदली।');}}
+function renderAdminMatrimonyReport(){
+ const root=document.getElementById('adminMatrimonyReport'),items=adminMatrimonyReports.filter(p=>p.status==='स्वीकृत');if(!items.length){root.innerHTML='<p class="hint">अभी स्वीकृत परिचय नहीं हैं।</p>';return;}
+ root.innerHTML='<table><thead><tr><th>क्रमांक</th><th>नाम</th><th>लिंग</th><th>आयु</th><th>जिला / तहसील</th><th>शिक्षा</th><th>व्यवसाय</th><th>स्थिति</th><th>प्रबंधन</th></tr></thead><tbody>'+items.map(p=>'<tr><td>'+safeAdminText(p.profile_code)+'</td><td>'+safeAdminText(p.full_name)+'</td><td>'+safeAdminText(p.applicant_type)+'</td><td>'+safeAdminText(calcMatrimonyAge(p.date_of_birth))+'</td><td>'+safeAdminText(p.district)+' / '+safeAdminText(p.tehsil)+'</td><td>'+safeAdminText(p.education)+'</td><td>'+safeAdminText(p.occupation)+'</td><td>'+ (p.active?'सक्रिय':'छिपा')+'</td><td><button class="btn" onclick="printMatrimonyProfile(\''+p.id+'\')">परिचय-पत्र</button> <button class="btn" onclick="setAdminProfileActive(\''+p.id+'\','+(!p.active)+')">'+(p.active?'छिपाएँ':'सक्रिय करें')+'</button></td></tr>').join('')+'</tbody></table>';
+}
+async function setAdminProfileActive(id,active){try{await matrimonyRpc('admin_set_matrimony_profile_active',{p_profile_id:id,p_active:active},true);await loadMatrimonyAdminData();}catch(err){alert(err.message||'परिचय स्थिति नहीं बदली।');}}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+function exportMatrimonyReport(){
+ if(!committeeAdminToken)return;const rows=[['परिचय क्रमांक','नाम','युवक/युवती','आयु','जिला','तहसील','शिक्षा','व्यवसाय','स्थिति','सक्रिय']];
+ adminMatrimonyReports.filter(p=>p.status==='स्वीकृत').forEach(p=>rows.push([p.profile_code,p.full_name,p.applicant_type,calcMatrimonyAge(p.date_of_birth),p.district,p.tehsil,p.education,p.occupation,p.status,p.active?'हाँ':'नहीं']));
+ const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='bhil-samaj-approved-profiles.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function printMatrimonyReport(){if(committeeAdminToken)window.print();}
+function printMatrimonyProfile(id){
+ if(!committeeAdminToken)return;const p=adminMatrimonyReports.find(x=>x.id===id);if(!p)return;const box=document.getElementById('profileCardPrint');
+ box.innerHTML='<div class="profile-print-heading">भील समाज जन कल्याण समिति</div><span class="tag">'+safeAdminText(p.profile_code)+'</span><h1>'+safeAdminText(p.full_name)+'</h1><p>'+safeAdminText(p.applicant_type)+' • आयु '+safeAdminText(calcMatrimonyAge(p.date_of_birth))+' वर्ष • समिति सत्यापित</p><div class="profile-print-grid">'+[['जिला / तहसील',(p.district||'—')+' / '+(p.tehsil||'—')],['शिक्षा',p.education],['व्यवसाय',p.occupation],['स्वयं का गोत्र',p.own_gotra],['माता का गोत्र',p.mother_gotra],['दादी का गोत्र',p.grandmother_gotra],['पिता',p.father_name],['माता',p.mother_name]].map(x=>'<div><b>'+safeAdminText(x[0])+'</b><span>'+safeAdminText(x[1])+'</span></div>').join('')+'</div><p class="profile-print-note">संपर्क और पूरा पता इस परिचय-पत्र में शामिल नहीं हैं।</p>';
+ document.body.classList.add('print-profile');window.print();setTimeout(()=>document.body.classList.remove('print-profile'),500);
 }
 
 function demoSubmit(e,name){e.preventDefault();alert(name+' फॉर्म का डेमो देखा गया। अभी डेटा सेव नहीं हुआ है; सर्वर/डेटाबेस जुड़ने के बाद ही वास्तविक आवेदन स्वीकार होंगे।')}
