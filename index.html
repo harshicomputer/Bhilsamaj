@@ -253,7 +253,7 @@ footer{background:#f8f9f5}
  <div id="matrimonyAccountPanel" class="hidden" style="margin-top:18px">
   <div class="panel">
    <div class="row" style="justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 style="margin-bottom:5px">आपका परिचय खाता</h3><p id="matrimonyAccountStatus" class="hint" style="margin:0"></p></div><button class="btn" type="button" onclick="logoutMatrimony()">लॉगआउट</button></div>
-   <div id="matrimonyPendingNotice" class="notice hidden" style="margin-top:14px">समिति आपके खाते की जाँच कर रही है। स्वीकृति तक परिचय खोज और रुचि सुविधाएँ बंद रहेंगी। आप अपना डिजिटल परिचय आवेदन जमा कर सकते हैं।<div id="matrimonyPendingApplicationList" style="margin-top:8px"></div></div>
+   <div id="matrimonyPendingNotice" class="notice hidden" style="margin-top:14px"><span id="matrimonyAccountNotice">समिति आपके खाते की जाँच कर रही है। स्वीकृति तक परिचय खोज और रुचि सुविधाएँ बंद रहेंगी। आप अपना डिजिटल परिचय आवेदन जमा कर सकते हैं।</span><div id="matrimonyPendingApplicationList" style="margin-top:8px"></div></div>
   </div>
   <div class="panel" style="margin-top:14px">
    <h3 id="matrimonyApplicationHeading">डिजिटल परिचय आवेदन</h3><p class="hint">समिति आवेदन सत्यापित करेगी। मोबाइल और पूरा पता परिचय सूची में नहीं दिखेंगे।</p>
@@ -536,9 +536,12 @@ async function verifyMatrimonyOtp(e){
   document.getElementById('matrimonyLoginPanel').classList.add('hidden');document.getElementById('matrimonyAccountPanel').classList.remove('hidden');
   document.querySelector('#matrimonyApplicationForm [name="mobile"]').value=phoneDigits(d.user?.phone||phone);
   document.getElementById('matrimonyAccountStatus').textContent=matrimonyAccountState==='approved'?'खाता समिति द्वारा स्वीकृत है।':matrimonyAccountState==='suspended'?'खाता फिलहाल रोका गया है। समिति से संपर्क करें।':'OTP सत्यापित है। समिति खाते की स्वीकृति करेगी।';
-  document.getElementById('matrimonyPendingNotice').classList.toggle('hidden',matrimonyAccountState==='approved');
-  document.getElementById('matrimonyApprovedDashboard').classList.toggle('hidden',matrimonyAccountState==='suspended');
-  const ok=matrimonyAccountState==='approved';['memberDirectoryButton','memberInterestsButton','memberContactsButton'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!ok));
+  const ok=matrimonyAccountState==='approved',suspended=matrimonyAccountState==='suspended';
+  document.getElementById('matrimonyPendingNotice').classList.toggle('hidden',ok);
+  document.getElementById('matrimonyAccountNotice').textContent=suspended?'यह खाता समिति द्वारा रोका गया है। समिति से संपर्क करें।':'समिति आपके खाते की जाँच कर रही है। स्वीकृति तक परिचय खोज और रुचि सुविधाएँ बंद रहेंगी। आप अपना डिजिटल परिचय आवेदन जमा कर सकते हैं।';
+  document.getElementById('matrimonyApplicationForm').parentElement.classList.toggle('hidden',suspended);
+  document.getElementById('matrimonyApprovedDashboard').classList.toggle('hidden',suspended);
+  ['memberDirectoryButton','memberInterestsButton','memberContactsButton'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!ok));
   document.getElementById('matrimonyApplicationsTab').classList.toggle('hidden',ok);document.getElementById('matrimonyDirectoryTab').classList.toggle('hidden',!ok);
   document.getElementById('matrimonyInterestsTab').classList.add('hidden');document.getElementById('matrimonyContactsTab').classList.add('hidden');
   status.textContent='मोबाइल सत्यापित हो गया।';await loadMyMatrimonyApplications();if(ok)await loadMatrimonyDirectory();
@@ -576,10 +579,12 @@ async function loadMyMatrimonyApplications(){
  try{const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=id,application_number,status,review_note,created_at&submitted_by_user_id=eq.'+encodeURIComponent(matrimonySession.user.id)+'&order=created_at.desc',{headers:matrimonyHeaders()});const d=await r.json();if(!r.ok)throw new Error(d.message||'आवेदन नहीं खुला।');
   const html=d.length?d.map(x=>'<div class="panel" style="margin-top:8px"><b>BSJ-APP-'+safeAdminText(String(x.application_number).padStart(5,'0'))+'</b> <span class="tag">'+safeAdminText(x.status)+'</span><p class="hint">'+safeAdminText(x.review_note||'कोई अतिरिक्त टिप्पणी नहीं।')+'</p>'+(x.status==='सुधार हेतु वापस'?'<button class="btn" onclick="startMatrimonyCorrection(\''+x.id+'\')">सुधार करें</button>':'')+'</div>').join(''):'<p class="hint">इस खाते से अभी कोई डिजिटल परिचय आवेदन नहीं है।</p>';
   root.innerHTML=html;document.getElementById('matrimonyPendingApplicationList').innerHTML=matrimonyAccountState==='approved'?'':html;
+  const hasLiveApplication=d.some(x=>x.status!=='अस्वीकृत'),applicationPanel=document.getElementById('matrimonyApplicationForm').parentElement;
+  applicationPanel.classList.toggle('hidden',(hasLiveApplication&&!matrimonyCorrectionId)||matrimonyAccountState==='suspended');
  }catch(err){root.innerHTML='<p class="hint">'+safeAdminText(err.message)+'</p>';}
 }
 async function startMatrimonyCorrection(id){
- try{const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=*&id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:matrimonyHeaders()});const d=await r.json();if(!r.ok||!d.length)throw new Error('सुधार आवेदन नहीं खुला।');const x=d[0],f=document.getElementById('matrimonyApplicationForm');
+ try{const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/matrimony_applications?select=*&id=eq.'+encodeURIComponent(id)+'&limit=1',{headers:matrimonyHeaders()});const d=await r.json();if(!r.ok||!d.length)throw new Error('सुधार आवेदन नहीं खुला।');const x=d[0],f=document.getElementById('matrimonyApplicationForm');f.parentElement.classList.remove('hidden');
   Object.keys(x).forEach(k=>{const el=f.elements.namedItem(k);if(el&&el.type!=='file'&&el.type!=='checkbox')el.value=x[k]??'';});f.elements.namedItem('consent').checked=true;f.elements.namedItem('directory_consent').checked=true;f.elements.namedItem('photo_directory_consent').checked=!!x.photo_directory_consent;
   f.elements.namedItem('mobile').value=phoneDigits(matrimonySession.user?.phone);matrimonyCorrectionId=id;matrimonyExistingPhotoPath=x.photo_path||null;document.getElementById('matrimonyApplicationHeading').textContent='आवेदन में सुधार';document.getElementById('matrimonyApplicationSubmit').textContent='सुधार फिर से जमा करें';document.getElementById('matrimonyPhotoHint').textContent=x.photo_path?'पहले की फोटो सुरक्षित है। नई फोटो चुनने पर बदलेगी।':'JPG, PNG या WEBP, अधिकतम 5 MB।';validateMatrimonyAge();f.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(err){alert(err.message||'सुधार फॉर्म नहीं खुला।');}
