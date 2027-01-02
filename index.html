@@ -229,7 +229,7 @@ footer{background:#f8f9f5}
   <h3>व्यक्तिगत जानकारी</h3><div class="grid">
    <div class="field"><label>पंजीयन किसके लिए</label><select name="applicant_type" required><option value="">चुनें</option><option value="युवक">युवक</option><option value="युवती">युवती</option></select></div>
    <div class="field"><label>पूरा नाम</label><input name="full_name" required placeholder="पूरा नाम"></div>
-   <div class="field"><label>जन्मतिथि</label><input name="date_of_birth" type="text" inputmode="numeric" autocomplete="bday" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatMatrimonyDobInput(this);validateConferenceDob(this)" onchange="validateConferenceDob(this)" required><span class="hint">उदाहरण: 15/08/1990</span></div>
+   <div class="field"><label>जन्मतिथि</label><input name="date_of_birth" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatMatrimonyDobInput(this);validateConferenceDob(this)" onchange="validateConferenceDob(this)" required><span class="hint">उदाहरण: 15/08/1990</span></div>
    <div class="field"><label>रंग / वर्ण</label><input name="complexion" placeholder="जैसे — गोरा, गेहुँआ, साँवला"></div>
    <div class="field"><label>फोटो</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">पासपोर्ट आकार की स्पष्ट फोटो चुनें।</span></div>
   </div>
@@ -395,7 +395,7 @@ footer{background:#f8f9f5}
  <form class="panel" onsubmit="demoSubmit(event,'सदस्य पंजीयन')"><div class="grid">
   <div class="field"><label>सदस्य का पूरा नाम</label><input required placeholder="पूरा नाम"></div>
   <div class="field"><label>पिता / पति का नाम</label><input required placeholder="नाम"></div>
-  <div class="field"><label>जन्मतिथि</label><input id="dob" type="text" inputmode="numeric" autocomplete="bday" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatMatrimonyDobInput(this);checkAge()" onchange="checkAge()" required></div>
+  <div class="field"><label>जन्मतिथि</label><input id="dob" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatMatrimonyDobInput(this);checkAge()" onchange="checkAge()" required></div>
   <div class="field"><label>मोबाइल नंबर</label><input required type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" placeholder="10 अंकों का मोबाइल"></div>
   <div class="field"><label>जिला</label><input required placeholder="जिला"></div>
   <div class="field"><label>तहसील / गाँव</label><input required placeholder="तहसील / गाँव"></div>
@@ -488,8 +488,22 @@ function showPage(id){document.querySelectorAll('main section').forEach(s=>s.cla
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
 function formatMatrimonyDobInput(input){
+ // Preserve the caret by counting digits before it. Without this, inserting
+ // slashes on every keystroke moves the cursor and shifts month/year digits.
+ const oldCaret=typeof input.selectionStart==='number'?input.selectionStart:input.value.length;
+ const digitsBefore=asciiDigits(input.value.slice(0,oldCaret)).length;
  const digits=asciiDigits(input.value).slice(0,8);
- input.value=digits.length>4?digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4):digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
+ const formatted=digits.length>4
+  ?digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4)
+  :digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
+ input.value=formatted;
+ let caret=0,seen=0;
+ while(caret<formatted.length&&seen<digitsBefore){
+  if(/[0-9]/.test(formatted[caret]))seen++;
+  caret++;
+ }
+ if((digitsBefore===2||digitsBefore===4)&&formatted[caret]==='/')caret++;
+ try{input.setSelectionRange(caret,caret);}catch(_){}
 }
 function validateConferenceDob(input){
  const iso=normalizeMatrimonyDate(input.value),today=new Date();
