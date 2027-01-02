@@ -109,6 +109,17 @@ footer{background:#f8f9f5}
 @media print{header,footer,nav,button,#adminLoginBox,#adminApplicationList,#adminApplicationDetail,#matrimonyAdminApplicationsList,#adminMemberAccountsList{display:none!important}#adminMatrimonyTools{border:0;box-shadow:none;padding:0}#adminMatrimonyReport{font-size:10pt}body{background:#fff}main{max-width:none;padding:0}body.print-profile *{visibility:hidden!important}body.print-profile #profileCardPrint,body.print-profile #profileCardPrint *{visibility:visible!important}body.print-profile #profileCardPrint{display:block!important;position:fixed;inset:0;padding:20mm;background:white}}
 
 /* Committee photo protection: deterrents and visible attribution (not screenshot-proof). */
+
+#photoViewer::after{
+ content:"भील समाज जन कल्याण समिति";
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);
+ z-index:2;pointer-events:none;white-space:nowrap;
+ color:rgba(255,255,255,.82);font-size:clamp(14px,2.2vw,24px);font-weight:800;
+ text-shadow:0 2px 6px #000,0 0 14px #000;
+ border:1px solid rgba(255,255,255,.5);padding:8px 14px;
+ background:rgba(20,55,38,.24);border-radius:5px;
+}
+
 #memories .history-card{position:relative}
 #memories .history-card::after{
  content:"भील समाज जन कल्याण समिति";
