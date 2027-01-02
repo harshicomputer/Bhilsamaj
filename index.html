@@ -258,6 +258,16 @@ footer{background:#f8f9f5}
    <div class="field full"><label>पूरा पता</label><textarea name="full_address" required placeholder="मकान / कॉलोनी / गाँव, तहसील, जिला, राज्य"></textarea></div>
   </div>
   <div class="field" style="margin-top:18px"><label><input name="consent" type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है तथा समिति इसे परिचय सम्मेलन के पंजीयन हेतु उपयोग कर सकती है।</label></div>
+  <div class="panel" style="margin-top:22px;background:#f5f8f4">
+   <h3 style="margin-top:0">सुरक्षित परिचय मंच के लिए नया सदस्य खाता बनाएँ</h3>
+   <p class="hint">यही मोबाइल नंबर आपका लॉगिन ID होगा। समिति द्वारा आपका परिचय आवेदन स्वीकृत होने के बाद लॉगिन सक्रिय होगा। SMS या OTP की आवश्यकता नहीं होगी।</p>
+   <div class="grid">
+    <div class="field"><label>लॉगिन मोबाइल नंबर</label><input name="account_mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" autocomplete="tel-national" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+    <div class="field"><label>नया पासवर्ड (कम से कम 8 अक्षर)</label><input name="account_password" type="password" minlength="8" autocomplete="new-password" required></div>
+    <div class="field"><label>पासवर्ड फिर लिखें</label><input name="account_password_confirm" type="password" minlength="8" autocomplete="new-password" required></div>
+   </div>
+   <p class="hint">लॉगिन मोबाइल नंबर और संपर्क मोबाइल नंबर एक ही रखें। पासवर्ड किसी के साथ साझा न करें।</p>
+  </div>
   <p class="hint">फोटो JPG, PNG या WEBP फॉर्मेट में अधिकतम 5 MB तक अपलोड करें। आपकी जानकारी सार्वजनिक नहीं होगी; समिति के अधिकृत प्रबंधन द्वारा ही देखी जा सकेगी।</p>
   <p id="conferenceSubmitStatus" class="hint" role="status" aria-live="polite"></p>
   <button id="conferenceSubmitButton" class="btn" type="submit">पंजीयन जमा करें</button>
@@ -474,7 +484,12 @@ async function submitConferenceRegistration(event){
  if(!form.reportValidity()) return;
  const data=new FormData(form);
  const photo=data.get('photo');
- button.disabled=true;button.textContent='पंजीयन जमा हो रहा है...';status.textContent='कृपया प्रतीक्षा करें, पेज बंद न करें।';
+ const accountPhone=phoneDigits(data.get('account_mobile')),accountPassword=String(data.get('account_password')||''),accountConfirm=String(data.get('account_password_confirm')||'');
+ if(accountPhone.length!==10){status.textContent='लॉगिन के लिए 10 अंकों का मोबाइल नंबर दर्ज करें।';return;}
+ if(accountPassword.length<8){status.textContent='पासवर्ड कम से कम 8 अक्षर का रखें।';return;}
+ if(accountPassword!==accountConfirm){status.textContent='दोनों पासवर्ड एक जैसे नहीं हैं।';return;}
+ if(accountPhone!==phoneDigits(data.get('mobile'))){status.textContent='लॉगिन मोबाइल नंबर और संपर्क मोबाइल नंबर एक जैसे रखें।';return;}
+ button.disabled=true;button.textContent='खाता और पंजीयन जमा हो रहा है...';status.textContent='पहले सुरक्षित लॉगिन खाता बनाया जा रहा है...';
  const SUPABASE_URL='https://iqbpzkzgumywbbudsnzf.supabase.co';
  const SUPABASE_KEY='sb_publishable_KB-epe_Ab8CFD1TMWMrYkQ_xqluCZ2c';
  const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
@@ -496,9 +511,17 @@ async function submitConferenceRegistration(event){
    education:data.get('education')||null,occupation:data.get('occupation')||null,mobile:data.get('mobile'),
    alternate_mobile:data.get('alternate_mobile')||null,full_address:data.get('full_address'),photo_path:photoPath,consent:true
   };
+  const signup=await fetch(SUPABASE_URL+'/auth/v1/signup',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({phone:'+91'+accountPhone,password:accountPassword})});
+  const authData=await signup.json().catch(()=>({}));
+  if(!signup.ok)throw new Error(authErrorMessage(authData,'लॉगिन खाता नहीं बन सका। यदि इस मोबाइल से पहले खाता बना है तो सुरक्षित परिचय मंच से लॉगिन करें।'));
+  if(!authData.access_token||!authData.user)throw new Error('Supabase में Phone Confirmation चालू है। बिना SMS/OTP खाता बनाने के लिए Supabase Auth की Phone Confirmation सेटिंग बंद करनी होगी।');
+  matrimonySession={access_token:authData.access_token,refresh_token:authData.refresh_token,user:authData.user};
+  const accountCreate=await fetch(SUPABASE_URL+'/rest/v1/rpc/ensure_member_account',{method:'POST',headers:{...headers,'Authorization':'Bearer '+authData.access_token,'Content-Type':'application/json'},body:'{}'});
+  if(!accountCreate.ok){const accountErr=await accountCreate.json().catch(()=>({}));throw new Error(accountErr.message||'सदस्य खाता अनुरोध सुरक्षित नहीं हो सका।');}
+  status.textContent='खाता बन गया है। अब परिचय आवेदन जमा हो रहा है...';
   const response=await fetch(SUPABASE_URL+'/rest/v1/conference_registrations',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
   if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.message||err.details||'पंजीयन सेव नहीं हो सका।');}
-  status.textContent='आपका पंजीयन सफलतापूर्वक जमा हो गया है। समिति द्वारा जाँच के बाद पंजीयन क्रमांक जारी किया जाएगा।';
+  status.textContent='आपका परिचय आवेदन और सुरक्षित लॉगिन खाता दोनों जमा हो गए हैं। समिति की स्वीकृति के बाद इसी मोबाइल नंबर और पासवर्ड से सुरक्षित परिचय मंच में लॉगिन कर सकेंगे।';
   status.style.color='#17613f';form.reset();button.textContent='पंजीयन जमा हो गया';
  }catch(error){
   status.textContent='पंजीयन जमा नहीं हो सका: '+(error.message||'कृपया पुनः प्रयास करें।');
@@ -560,7 +583,16 @@ async function saveAdminReview(id){
  const status=document.getElementById('adminReviewStatus').value,msg=document.getElementById('adminReviewMessage');
  const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/conference_registrations?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...adminHeaders(),'Prefer':'return=minimal'},body:JSON.stringify({status,review_note:document.getElementById('adminReviewNote').value.trim()||null})});
  if(!r.ok){const e=await r.json().catch(()=>({}));msg.textContent=e.message||'स्थिति सेव नहीं हुई।';return;}
- const item=committeeApplications.find(x=>x.id===id);if(item){item.status=status;item.review_note=document.getElementById('adminReviewNote').value.trim()||null;}msg.textContent='सत्यापन स्थिति और टिप्पणी सेव हो गई।';renderAdminApplications();
+ const item=committeeApplications.find(x=>x.id===id);if(item){item.status=status;item.review_note=document.getElementById('adminReviewNote').value.trim()||null;}
+ if(status==='स्वीकृत'){
+  try{
+   await loadMatrimonyAdminData();
+   const account=adminMemberAccounts.find(a=>phoneDigits(a.phone_e164)===phoneDigits(item?.mobile));
+   if(account?.account_user_id)await matrimonyRpc('admin_set_member_status',{p_user_id:account.account_user_id,p_status:'approved'},true);
+   msg.textContent=account?'आवेदन स्वीकृत और सदस्य लॉगिन सक्रिय कर दिया गया।':'आवेदन स्वीकृत हुआ। संबंधित लॉगिन खाता नहीं मिला; Admin में लॉगिन खाते जाँचें।';
+  }catch(err){msg.textContent='आवेदन स्वीकृत हुआ, लेकिन लॉगिन सक्रिय नहीं हो सका: '+(err.message||'Admin में खाता स्थिति जाँचें।');}
+ }else{msg.textContent='सत्यापन स्थिति और टिप्पणी सेव हो गई।';}
+ renderAdminApplications();
  document.getElementById('adminTotalCount').textContent=committeeApplications.length;
  document.getElementById('adminPendingCount').textContent=committeeApplications.filter(x=>['प्राप्त','जाँचाधीन'].includes(x.status)).length;
  document.getElementById('adminApprovedCount').textContent=committeeApplications.filter(x=>x.status==='स्वीकृत').length;
