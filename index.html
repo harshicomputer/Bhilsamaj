@@ -252,7 +252,7 @@ footer{background:#f8f9f5}
    </div>
   </div>
   <h3 style="margin-top:24px">संपर्क एवं पता</h3><div class="grid">
-   <div class="field"><label>मोबाइल नंबर</label><input name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field"><label>मोबाइल नंबर</label><input name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" onblur="normalizePhoneOnBlur(this)" required placeholder="10 अंकों का मोबाइल नंबर"></div>
    <div class="field"><label>वैकल्पिक मोबाइल नंबर</label><input name="alternate_mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" placeholder="10 अंकों का मोबाइल नंबर"></div>
    <div class="field full"><label>पूरा पता</label><textarea name="full_address" required placeholder="मकान / कॉलोनी / गाँव, तहसील, जिला, राज्य"></textarea></div>
   </div>
@@ -490,14 +490,9 @@ document.addEventListener('compositionstart',e=>{if(e.target instanceof HTMLInpu
 document.addEventListener('compositionend',e=>{if(e.target instanceof HTMLInputElement){window.__bhilImeComposing=e.target;setTimeout(()=>finishBhilUnicodeInput(e.target),0);}},true);
 
 function formatMatrimonyDobInput(input){
- // Hindi/Unicode keyboard input may arrive through an IME composition.
- // Never rewrite a field until the composition has finished.
- if(input.isComposing||window.__bhilImeComposing===input)return;
- const start=typeof input.selectionStart==='number'?input.selectionStart:input.value.length;
- const before=latinizeDigits(input.value.slice(0,start)).replace(/[^0-9/.-]/g,'').length;
- const value=latinizeDigits(input.value).replace(/[^0-9/.-]/g,'').slice(0,10);
- input.value=value;
- try{input.setSelectionRange(Math.min(before,value.length),Math.min(before,value.length));}catch(_){}
+ // Keep the raw keystrokes untouched. Hindi Unicode keyboards often use IME
+ // composition; rewriting on every input event drops or shifts composed digits.
+ // Conversion and formatting happen only on blur or form submission.
 }
 function finishBhilUnicodeInput(input){
  window.__bhilImeComposing=null;
@@ -653,7 +648,12 @@ function latinizeDigits(value){
   .replace(/[０-９]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xff10+0x30));
 }
 function asciiDigits(value){return latinizeDigits(value).replace(/[^0-9]/g,'');}
-function normalizePhoneInput(input){if(input.isComposing||window.__bhilImeComposing===input)return;const pos=typeof input.selectionStart==='number'?input.selectionStart:input.value.length;const digits=asciiDigits(input.value).slice(0,10);input.value=digits;try{input.setSelectionRange(Math.min(asciiDigits(input.value.slice(0,pos)).length,digits.length),Math.min(asciiDigits(input.value.slice(0,pos)).length,digits.length));}catch(_){}}
+function normalizePhoneInput(input){
+ // Do not rewrite during typing: preserve Unicode/IME composition exactly.
+}
+function normalizePhoneOnBlur(input){
+ input.value=asciiDigits(input.value).slice(0,10);
+}
 function phoneDigits(v){return asciiDigits(v).slice(-10);}
 function memberLoginEmail(phone){return 'member.'+phoneDigits(phone)+'@login.bhilsamaj.invalid';}
 function authErrorMessage(data,fallback){
