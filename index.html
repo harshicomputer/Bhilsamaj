@@ -270,7 +270,8 @@ footer{background:#f8f9f5}
   </div>
   <p class="hint">फोटो JPG, PNG या WEBP फॉर्मेट में अधिकतम 5 MB तक अपलोड करें। आपकी जानकारी सार्वजनिक नहीं होगी; समिति के अधिकृत प्रबंधन द्वारा ही देखी जा सकेगी।</p>
   <p id="conferenceSubmitStatus" class="hint" role="status" aria-live="polite"></p>
-  <button id="conferenceSubmitButton" class="btn" type="submit">पंजीयन जमा करें</button>
+  <button id="conferenceSubmitButton" class="btn" type="submit">पंजीयन और खाता बनाएँ</button>
+  <button id="conferenceGoLogin" class="btn secondary hidden" type="button" style="margin-left:8px" onclick="showPage('matrimonyHub')">सुरक्षित परिचय मंच पर जाएँ</button>
  </form>
 
 </section>
@@ -522,7 +523,7 @@ async function submitConferenceRegistration(event){
   const response=await fetch(SUPABASE_URL+'/rest/v1/conference_registrations',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
   if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.message||err.details||'पंजीयन सेव नहीं हो सका।');}
   status.textContent='आपका परिचय आवेदन और सुरक्षित लॉगिन खाता दोनों जमा हो गए हैं। समिति की स्वीकृति के बाद इसी मोबाइल नंबर और पासवर्ड से सुरक्षित परिचय मंच में लॉगिन कर सकेंगे।';
-  status.style.color='#17613f';form.reset();button.textContent='पंजीयन जमा हो गया';
+  status.style.color='#17613f';form.reset();button.textContent='पंजीयन जमा हो गया';document.getElementById('conferenceGoLogin').classList.remove('hidden');
  }catch(error){
   status.textContent='पंजीयन जमा नहीं हो सका: '+(error.message||'कृपया पुनः प्रयास करें।');
   status.style.color='#a12626';button.disabled=false;button.textContent='पंजीयन पुनः जमा करें';
