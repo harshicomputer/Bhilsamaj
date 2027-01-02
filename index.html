@@ -585,6 +585,18 @@ function latinizeDigits(value){
 function asciiDigits(value){return latinizeDigits(value).replace(/[^0-9]/g,'');}
 function normalizePhoneInput(input){input.value=asciiDigits(input.value).slice(0,10);}
 function phoneDigits(v){return asciiDigits(v).slice(-10);}
+function authErrorMessage(data,fallback){
+ const message=String(data?.msg||data?.message||data?.error_description||data?.error||'').trim();
+ const code=String(data?.code||data?.error_code||'').trim();
+ if(code==='phone_provider_disabled'||/phone signups are disabled/i.test(message))
+  return 'मोबाइल खाता बनाने के लिए Supabase Project Owner को Authentication → Sign In / Providers → Phone चालू करना होगा। SMS OTP नहीं चाहिए तो Confirm phone बंद रखें।';
+ if(/user already registered|already registered|user already exists/i.test(message))
+  return 'इस मोबाइल नंबर से खाता पहले से बना है। नया खाता बनाने के बजाय लॉगिन करें या समिति से पासवर्ड reset करवाएँ।';
+ if(/invalid phone|phone.*invalid/i.test(message))
+  return '10 अंकों का मोबाइल नंबर सही दर्ज करें।';
+ return message||fallback||'अनुरोध पूरा नहीं हुआ। कृपया फिर प्रयास करें।';
+}
+
 function normalizeMatrimonyDate(value){
  const v=latinizeDigits(value).trim();
  const m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(!m)return '';
