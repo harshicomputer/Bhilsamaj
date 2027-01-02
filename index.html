@@ -107,6 +107,24 @@ footer{background:#f8f9f5}
 .profile-card-print{display:none}.profile-print-heading{font-size:20pt;color:#174d39;font-weight:800;border-bottom:2px solid #d3ad55;padding-bottom:12px}
 .profile-print-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.profile-print-grid div{padding:12px;border:1px solid #dfe7df;border-radius:10px}.profile-print-grid b,.profile-print-grid span{display:block}.profile-print-grid span{margin-top:5px}.profile-print-note{margin-top:26px;color:#59655c}
 @media print{header,footer,nav,button,#adminLoginBox,#adminApplicationList,#adminApplicationDetail,#matrimonyAdminApplicationsList,#adminMemberAccountsList{display:none!important}#adminMatrimonyTools{border:0;box-shadow:none;padding:0}#adminMatrimonyReport{font-size:10pt}body{background:#fff}main{max-width:none;padding:0}body.print-profile *{visibility:hidden!important}body.print-profile #profileCardPrint,body.print-profile #profileCardPrint *{visibility:visible!important}body.print-profile #profileCardPrint{display:block!important;position:fixed;inset:0;padding:20mm;background:white}}
+
+/* Committee photo protection: deterrents and visible attribution (not screenshot-proof). */
+#memories .history-card{position:relative}
+#memories .history-card::after{
+ content:"भील समाज जन कल्याण समिति";
+ position:absolute;left:50%;top:118px;transform:translate(-50%,-50%) rotate(-18deg);
+ z-index:2;pointer-events:none;white-space:nowrap;
+ color:rgba(255,255,255,.82);font-size:clamp(13px,2vw,21px);font-weight:800;
+ letter-spacing:.04em;text-shadow:0 2px 5px #000,0 0 12px #000;
+ border:1px solid rgba(255,255,255,.48);padding:7px 12px;
+ background:rgba(20,55,38,.20);border-radius:5px;
+}
+#memories img,#photoViewerImage{
+ -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;
+}
+#photoViewerImage{pointer-events:none}
+
 </style></head>
 <body>
 <header>
@@ -661,6 +679,16 @@ function printMatrimonyProfile(id){
 
 function demoSubmit(e,name){e.preventDefault();alert(name+' फॉर्म का डेमो देखा गया। अभी डेटा सेव नहीं हुआ है; सर्वर/डेटाबेस जुड़ने के बाद ही वास्तविक आवेदन स्वीकार होंगे।')}
 function checkAge(){const v=document.getElementById('dob').value;if(!v)return;const d=new Date(v),now=new Date();let age=now.getFullYear()-d.getFullYear();const m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))age--;document.getElementById('ageMsg').textContent=age>=18?'आयु पात्रता: 18 वर्ष पूर्ण — प्रारंभिक जाँच पास।':'आयु पात्रता: सदस्यता के लिए 18 वर्ष पूर्ण होना आवश्यक है।'}
+
+
+// Best-effort browser deterrents for committee gallery photos.
+// These do not prevent screenshots, external cameras, or determined extraction.
+document.querySelectorAll('#memories img').forEach(img=>{
+ img.setAttribute('draggable','false');
+ img.addEventListener('contextmenu',e=>e.preventDefault());
+ img.addEventListener('dragstart',e=>e.preventDefault());
+});
+document.getElementById('photoViewerImage')?.addEventListener('contextmenu',e=>e.preventDefault());
 
 function openPhoto(img){const viewer=document.getElementById('photoViewer'),large=document.getElementById('photoViewerImage');large.src=img.src;large.alt=img.alt||'सम्मेलन की फोटो';document.getElementById('photoViewerCaption').textContent=img.alt||'';viewer.classList.add('open');document.body.style.overflow='hidden'}
 function closePhoto(){document.getElementById('photoViewer').classList.remove('open');document.getElementById('photoViewerImage').src='';document.body.style.overflow=''}
