@@ -253,8 +253,8 @@ footer{background:#f8f9f5}
    </div>
   </div>
   <h3 style="margin-top:24px">संपर्क एवं पता</h3><div class="grid">
-   <div class="field"><label>मोबाइल नंबर</label><input name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required placeholder="10 अंकों का मोबाइल नंबर"></div>
-   <div class="field"><label>वैकल्पिक मोबाइल नंबर</label><input name="alternate_mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field"><label>मोबाइल नंबर</label><input name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="field"><label>वैकल्पिक मोबाइल नंबर</label><input name="alternate_mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" placeholder="10 अंकों का मोबाइल नंबर"></div>
    <div class="field full"><label>पूरा पता</label><textarea name="full_address" required placeholder="मकान / कॉलोनी / गाँव, तहसील, जिला, राज्य"></textarea></div>
   </div>
   <div class="field" style="margin-top:18px"><label><input name="consent" type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है तथा समिति इसे परिचय सम्मेलन के पंजीयन हेतु उपयोग कर सकती है।</label></div>
@@ -272,7 +272,7 @@ footer{background:#f8f9f5}
   <p class="hint">लॉगिन ID आपका मोबाइल नंबर है। नया खाता बनाते समय अपना पासवर्ड खुद चुनें। इस तरीके में मोबाइल नंबर की OTP पुष्टि नहीं होगी; समिति पंजीयन की जाँच करेगी।</p>
   <form id="matrimonyPasswordLoginForm" onsubmit="loginMatrimonyPassword(event)">
    <div class="grid">
-    <div class="field"><label>लॉगिन मोबाइल नंबर</label><input id="matrimonyPasswordPhone" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" autocomplete="tel-national" required></div>
+    <div class="field"><label>लॉगिन मोबाइल नंबर</label><input id="matrimonyPasswordPhone" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" autocomplete="tel-national" required></div>
     <div class="field"><label>पासवर्ड</label><input id="matrimonyLoginPassword" type="password" autocomplete="current-password" required></div>
    </div>
    <button id="matrimonyPasswordLoginButton" class="btn" style="margin-top:12px">लॉगिन करें</button>
@@ -283,7 +283,7 @@ footer{background:#f8f9f5}
   <h3>नया सदस्य खाता बनाएँ</h3>
   <form id="matrimonySignupForm" onsubmit="signupMatrimonyAccount(event)">
    <div class="grid">
-    <div class="field"><label>लॉगिन मोबाइल नंबर</label><input id="matrimonySignupPhone" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" autocomplete="tel-national" required></div>
+    <div class="field"><label>लॉगिन मोबाइल नंबर</label><input id="matrimonySignupPhone" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" autocomplete="tel-national" required></div>
     <div class="field"><label>पासवर्ड (कम से कम 8 अक्षर)</label><input id="matrimonySignupPassword" type="password" minlength="8" autocomplete="new-password" required></div>
     <div class="field"><label>पासवर्ड फिर लिखें</label><input id="matrimonySignupPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required></div>
    </div>
@@ -325,8 +325,8 @@ footer{background:#f8f9f5}
      <div class="field"><label>दादी का गोत्र</label><input name="grandmother_gotra"></div>
      <div class="field"><label>शिक्षा</label><input name="education"></div>
      <div class="field"><label>व्यवसाय / अध्ययन</label><input name="occupation"></div>
-     <div class="field"><label>संपर्क मोबाइल नंबर</label><input name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="10 अंकों का मोबाइल नंबर" required><span class="hint">यह नंबर परिचय के संपर्क विवरण के लिए है; लॉगिन ID अलग है।</span></div>
-     <div class="field"><label>वैकल्पिक मोबाइल</label><input name="alternate_mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"></div>
+     <div class="field"><label>संपर्क मोबाइल नंबर</label><input name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" placeholder="10 अंकों का मोबाइल नंबर" required><span class="hint">यह नंबर परिचय के संपर्क विवरण के लिए है; लॉगिन ID अलग है।</span></div>
+     <div class="field"><label>वैकल्पिक मोबाइल</label><input name="alternate_mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)"></div>
      <div class="field"><label>जिला</label><input name="district" required></div>
      <div class="field"><label>तहसील / नगर</label><input name="tehsil" required></div>
      <div class="field full"><label>पूरा निजी पता</label><textarea name="full_address" required placeholder="गाँव / कॉलोनी / मकान सहित"></textarea></div>
@@ -368,13 +368,13 @@ footer{background:#f8f9f5}
   <div class="field"><label>सदस्य का पूरा नाम</label><input required placeholder="पूरा नाम"></div>
   <div class="field"><label>पिता / पति का नाम</label><input required placeholder="नाम"></div>
   <div class="field"><label>जन्मतिथि</label><input id="dob" type="text" inputmode="numeric" autocomplete="bday" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatMatrimonyDobInput(this);checkAge()" onchange="checkAge()" required></div>
-  <div class="field"><label>मोबाइल नंबर</label><input required type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="10 अंकों का मोबाइल"></div>
+  <div class="field"><label>मोबाइल नंबर</label><input required type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" placeholder="10 अंकों का मोबाइल"></div>
   <div class="field"><label>जिला</label><input required placeholder="जिला"></div>
   <div class="field"><label>तहसील / गाँव</label><input required placeholder="तहसील / गाँव"></div>
   <div class="field full"><label>पूरा पता</label><textarea required placeholder="घर / मोहल्ला / गाँव सहित पता"></textarea></div>
   <div class="field"><label>नामिनी का नाम</label><input placeholder="नामिनी का पूरा नाम"></div>
   <div class="field"><label>नामिनी से संबंध</label><input placeholder="संबंध"></div>
-  <div class="field"><label>नामिनी मोबाइल</label><input type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="मोबाइल नंबर"></div>
+  <div class="field"><label>नामिनी मोबाइल</label><input type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" oninput="normalizePhoneInput(this)" placeholder="मोबाइल नंबर"></div>
   <div class="field"><label>फोटो / दस्तावेज</label><input type="file" disabled><span class="hint">अपलोड सुविधा बैकएंड जुड़ने पर सक्रिय होगी।</span></div>
   <div class="field full"><label><input type="checkbox" required style="width:auto"> मैं पुष्टि करता/करती हूँ कि मेरी आयु 18 वर्ष या अधिक है और दी गई जानकारी सही है।</label></div>
  </div><p id="ageMsg" class="hint"></p><button class="btn">डेमो पंजीयन</button></form>
@@ -460,7 +460,7 @@ function showPage(id){document.querySelectorAll('main section').forEach(s=>s.cla
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
 function formatMatrimonyDobInput(input){
- const digits=String(input.value||'').replace(/[^0-9]/g,'').slice(0,8);
+ const digits=asciiDigits(input.value).slice(0,8);
  input.value=digits.length>4?digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4):digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
 }
 function validateConferenceDob(input){
@@ -575,9 +575,18 @@ async function matrimonyRpc(name,body={},admin=false){
  const r=await fetch(BHIL_SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:matrimonyHeaders(admin),body:JSON.stringify(body)});
  const data=await r.json().catch(()=>null);if(!r.ok)throw new Error(data?.message||data?.details||'अनुरोध पूरा नहीं हुआ।');return data;
 }
-function phoneDigits(v){return String(v||'').replace(/\D/g,'').slice(-10);}
+function latinizeDigits(value){
+ return String(value??'')
+  .replace(/[\u0966-\u096f]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x0966))
+  .replace(/[\u0660-\u0669]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x0660))
+  .replace(/[\u06f0-\u06f9]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x06f0))
+  .replace(/[\uff10-\uff19]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xff10));
+}
+function asciiDigits(value){return latinizeDigits(value).replace(/[^0-9]/g,'');}
+function normalizePhoneInput(input){input.value=asciiDigits(input.value).slice(0,10);}
+function phoneDigits(v){return asciiDigits(v).slice(-10);}
 function normalizeMatrimonyDate(value){
- const v=String(value||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+ const v=latinizeDigits(value).trim();
  const m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(!m)return '';
  const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]),d=new Date(Date.UTC(year,month-1,day));
  if(d.getUTCFullYear()!==year||d.getUTCMonth()!==month-1||d.getUTCDate()!==day)return '';
