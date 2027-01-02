@@ -486,11 +486,24 @@ footer{background:#f8f9f5}
 <script>
 function showPage(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.addEventListener('compositionstart',e=>{if(e.target instanceof HTMLInputElement)window.__bhilImeComposing=e.target;},true);
+document.addEventListener('compositionend',e=>{if(e.target instanceof HTMLInputElement){window.__bhilImeComposing=e.target;setTimeout(()=>finishBhilUnicodeInput(e.target),0);}},true);
 
 function formatMatrimonyDobInput(input){
- // Do not rewrite the value while the user is typing. Auto-inserting
- // separators during each keystroke can move the caret and corrupt digits.
- input.value=latinizeDigits(input.value).replace(/[^0-9/.-]/g,'').slice(0,10);
+ // Hindi/Unicode keyboard input may arrive through an IME composition.
+ // Never rewrite a field until the composition has finished.
+ if(input.isComposing||window.__bhilImeComposing===input)return;
+ const start=typeof input.selectionStart==='number'?input.selectionStart:input.value.length;
+ const before=latinizeDigits(input.value.slice(0,start)).replace(/[^0-9/.-]/g,'').length;
+ const value=latinizeDigits(input.value).replace(/[^0-9/.-]/g,'').slice(0,10);
+ input.value=value;
+ try{input.setSelectionRange(Math.min(before,value.length),Math.min(before,value.length));}catch(_){}
+}
+function finishBhilUnicodeInput(input){
+ window.__bhilImeComposing=null;
+ if(!input)return;
+ if(input.matches('input[name="date_of_birth"],#dob'))formatMatrimonyDobInput(input);
+ else if(input.matches('input[inputmode="numeric"]'))normalizePhoneInput(input);
 }
 function formatMatrimonyDobOnBlur(input){
  const digits=asciiDigits(input.value);
@@ -640,7 +653,7 @@ function latinizeDigits(value){
   .replace(/[０-９]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xff10+0x30));
 }
 function asciiDigits(value){return latinizeDigits(value).replace(/[^0-9]/g,'');}
-function normalizePhoneInput(input){input.value=asciiDigits(input.value).slice(0,10);}
+function normalizePhoneInput(input){if(input.isComposing||window.__bhilImeComposing===input)return;const pos=typeof input.selectionStart==='number'?input.selectionStart:input.value.length;const digits=asciiDigits(input.value).slice(0,10);input.value=digits;try{input.setSelectionRange(Math.min(asciiDigits(input.value.slice(0,pos)).length,digits.length),Math.min(asciiDigits(input.value.slice(0,pos)).length,digits.length));}catch(_){}}
 function phoneDigits(v){return asciiDigits(v).slice(-10);}
 function memberLoginEmail(phone){return 'member.'+phoneDigits(phone)+'@login.bhilsamaj.invalid';}
 function authErrorMessage(data,fallback){
