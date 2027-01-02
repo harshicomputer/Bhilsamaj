@@ -141,11 +141,10 @@ footer{background:#f8f9f5}
  <nav>
   <button class="active" data-page="home">मुख्य पृष्ठ</button>
   <button data-page="matrimony">परिचय सम्मेलन</button>
-  <button data-page="matrimonyHub">सुरक्षित परिचय मंच</button>
   <button data-page="membership">सदस्य पंजीयन</button>
   <button data-page="support">सदस्य सहयोग योजना</button>
   <button data-page="memories">सम्मेलन की यादें</button>
-  <button data-page="admin">समिति लॉगिन</button>
+  <button data-page="login">लॉगिन</button>
  </nav>
 </header>
 <main>
@@ -271,10 +270,28 @@ footer{background:#f8f9f5}
   <p class="hint">फोटो JPG, PNG या WEBP फॉर्मेट में अधिकतम 5 MB तक अपलोड करें। आपकी जानकारी सार्वजनिक नहीं होगी; समिति के अधिकृत प्रबंधन द्वारा ही देखी जा सकेगी।</p>
   <p id="conferenceSubmitStatus" class="hint" role="status" aria-live="polite"></p>
   <button id="conferenceSubmitButton" class="btn" type="submit">पंजीयन और खाता बनाएँ</button>
-  <button id="conferenceGoLogin" class="btn secondary hidden" type="button" style="margin-left:8px" onclick="showPage('matrimonyHub')">सुरक्षित परिचय मंच पर जाएँ</button>
+  <button id="conferenceGoLogin" class="btn secondary hidden" type="button" style="margin-left:8px" onclick="showPage('login')">लॉगिन करें</button>
  </form>
 
 </section>
+<section id="login" class="hidden">
+ <span class="tag">सुरक्षित प्रवेश</span>
+ <h2 class="section-title">लॉगिन</h2>
+ <div class="notice">कृपया अपनी भूमिका चुनें। समिति Admin और परिचय मंच के सदस्य के लॉगिन अलग-अलग सुरक्षित रहेंगे।</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px">
+  <div class="panel">
+   <h3>समिति Admin लॉगिन</h3>
+   <p class="hint">समिति के अधिकृत Admin के लिए। आवेदन जाँच, स्वीकृति और प्रबंधन।</p>
+   <button class="btn" type="button" onclick="showPage('admin')">Admin लॉगिन खोलें</button>
+  </div>
+  <div class="panel">
+   <h3>युवक-युवती सदस्य लॉगिन</h3>
+   <p class="hint">परिचय सम्मेलन में पंजीकृत सदस्यों के लिए। स्वीकृति के बाद परिचय देख सकेंगे।</p>
+   <button class="btn" type="button" onclick="showPage('matrimonyHub')">सदस्य लॉगिन खोलें</button>
+  </div>
+ </div>
+</section>
+
 <section id="matrimonyHub" class="hidden">
  <span class="tag">सुरक्षित डिजिटल परिचय</span><h2 class="section-title">भील समाज युवक-युवती परिचय मंच</h2>
  <div class="notice"><b>गोपनीयता:</b> परिचय समिति द्वारा स्वीकृत खातों को ही दिखेंगे। पूरा पता सूची में नहीं आएगा। रुचि स्वीकार होने के बाद भी मोबाइल तभी साझा होगा जब दोनों परिवार अलग-अलग सहमति देंगे। युवक की न्यूनतम आयु 21 वर्ष और युवती की 18 वर्ष है। यह खाता समिति सदस्यता और सहयोग योजना से अलग है।</div>
