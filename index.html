@@ -717,7 +717,7 @@ async function loadMyMatrimonyApplications(){
   const ids=await matrimonyRpc('get_my_matrimony_account_ids'),idRows=Array.isArray(ids)?ids:[];
   const html=d.length?d.map(x=>{
    const owned=idRows.find(y=>String(y.application_number)===String(x.application_number)),applicationCode='BSJ-APP-'+String(x.application_number).padStart(5,'0');
-   return '<div class="panel" style="margin-top:8px"><b>'+safeAdminText(applicationCode)+'</b> <span class="tag">'+safeAdminText(x.status)+'</span>'+(owned?.profile_code?'<p class="hint"><b>स्वीकृत परिचय ID:</b> '+safeAdminText(owned.profile_code)+'</p>':'')+'<p class="hint">'+safeAdminText(x.review_note||'कोई अतिरिक्त टिप्पणी नहीं।')+'</p>'+(x.status==='सुधार हेतु वापस'?'<button class="btn" onclick="startMatrimonyCorrection(\'+x.id+'\')">सुधार करें</button>':'')+'</div>';
+   return '<div class="panel" style="margin-top:8px"><b>'+safeAdminText(applicationCode)+'</b> <span class="tag">'+safeAdminText(x.status)+'</span>'+(owned?.profile_code?'<p class="hint"><b>स्वीकृत परिचय ID:</b> '+safeAdminText(owned.profile_code)+'</p>':'')+'<p class="hint">'+safeAdminText(x.review_note||'कोई अतिरिक्त टिप्पणी नहीं।')+'</p>'+(x.status==='सुधार हेतु वापस'?'<button class="btn" onclick="startMatrimonyCorrection(\''+x.id+'\')">सुधार करें</button>':'')+'</div>';
   }).join(''):'<p class="hint">इस खाते से अभी कोई डिजिटल परिचय आवेदन नहीं है।</p>';
   root.innerHTML=html;document.getElementById('matrimonyPendingApplicationList').innerHTML=matrimonyAccountState==='approved'?'':html;
   const hasLiveApplication=d.some(x=>x.status!=='अस्वीकृत'),applicationPanel=document.getElementById('matrimonyApplicationForm').parentElement;
